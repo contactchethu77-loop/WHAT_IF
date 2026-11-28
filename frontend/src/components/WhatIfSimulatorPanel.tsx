@@ -46,6 +46,10 @@ const DEFAULT_LEVERS: WhatIfLevers = {
   new_branch_expansion: false,
   increased_production_pct: 0,
   additional_investment: 0,
+  customer_retention_change_pct: 0,
+  product_wastage_change_pct: 0,
+  delivery_commission_pct: 18,
+  operating_hours_change: 0,
 };
 
 export function WhatIfSimulatorPanel({
@@ -55,7 +59,14 @@ export function WhatIfSimulatorPanel({
   onRunSimulation,
   loading,
 }: WhatIfSimulatorPanelProps) {
-  const [draft, setDraft] = useState<WhatIfLevers>(levers);
+  const [draft, setDraft] = useState<WhatIfLevers>({
+    ...DEFAULT_LEVERS,
+    ...levers,
+    customer_retention_change_pct: levers.customer_retention_change_pct ?? 0,
+    product_wastage_change_pct: levers.product_wastage_change_pct ?? 0,
+    delivery_commission_pct: levers.delivery_commission_pct ?? 18,
+    operating_hours_change: levers.operating_hours_change ?? 0,
+  });
   const [activeGroup, setActiveGroup] = useState<'revenue' | 'costs' | 'expansion'>('revenue');
 
   const handleUpdate = (updated: WhatIfLevers) => {
@@ -142,23 +153,7 @@ export function WhatIfSimulatorPanel({
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
               <div className="flex justify-between text-xs font-bold text-forest-deep">
-                <span>Sales Volume Change</span>
-                <span className="font-mono text-forest">{draft.sales_change_pct > 0 ? `+${draft.sales_change_pct}` : draft.sales_change_pct}%</span>
-              </div>
-              <input
-                type="range"
-                min={-50}
-                max={100}
-                value={draft.sales_change_pct}
-                onChange={(e) => handleUpdate({ ...draft, sales_change_pct: Number(e.target.value) })}
-                className="w-full accent-forest cursor-pointer"
-              />
-              <span className="text-[10px] text-ink-muted block">Direct unit volume multiplier</span>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
-              <div className="flex justify-between text-xs font-bold text-forest-deep">
-                <span>Product Price Change</span>
+                <span>Cup Selling Price Shift</span>
                 <span className="font-mono text-forest">{draft.price_change_pct > 0 ? `+${draft.price_change_pct}` : draft.price_change_pct}%</span>
               </div>
               <input
@@ -169,12 +164,12 @@ export function WhatIfSimulatorPanel({
                 onChange={(e) => handleUpdate({ ...draft, price_change_pct: Number(e.target.value) })}
                 className="w-full accent-forest cursor-pointer"
               />
-              <span className="text-[10px] text-ink-muted block">Average selling price shift</span>
+              <span className="text-[10px] text-ink-muted block">Direct coffee cup price elasticity</span>
             </div>
 
             <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
               <div className="flex justify-between text-xs font-bold text-forest-deep">
-                <span>Customer Demand Shift</span>
+                <span>Customer Demand / Footfall</span>
                 <span className="font-mono text-forest">{draft.demand_change_pct > 0 ? `+${draft.demand_change_pct}` : draft.demand_change_pct}%</span>
               </div>
               <input
@@ -185,23 +180,39 @@ export function WhatIfSimulatorPanel({
                 onChange={(e) => handleUpdate({ ...draft, demand_change_pct: Number(e.target.value) })}
                 className="w-full accent-forest cursor-pointer"
               />
-              <span className="text-[10px] text-ink-muted block">Macro local demand variance</span>
+              <span className="text-[10px] text-ink-muted block">Footfall variance near college/market</span>
             </div>
 
             <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
               <div className="flex justify-between text-xs font-bold text-forest-deep">
-                <span>Production Capacity</span>
-                <span className="font-mono text-forest">{draft.increased_production_pct > 0 ? `+${draft.increased_production_pct}` : draft.increased_production_pct}%</span>
+                <span>Customer Repeat Retention</span>
+                <span className="font-mono text-forest">{(draft.customer_retention_change_pct ?? 0) > 0 ? `+${draft.customer_retention_change_pct}` : (draft.customer_retention_change_pct ?? 0)}%</span>
               </div>
               <input
                 type="range"
-                min={0}
-                max={100}
-                value={draft.increased_production_pct}
-                onChange={(e) => handleUpdate({ ...draft, increased_production_pct: Number(e.target.value) })}
+                min={-30}
+                max={50}
+                value={draft.customer_retention_change_pct ?? 0}
+                onChange={(e) => handleUpdate({ ...draft, customer_retention_change_pct: Number(e.target.value) })}
                 className="w-full accent-forest cursor-pointer"
               />
-              <span className="text-[10px] text-ink-muted block">Operational throughput lift</span>
+              <span className="text-[10px] text-ink-muted block">Loyalty card &amp; regular visitor rate</span>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
+              <div className="flex justify-between text-xs font-bold text-forest-deep">
+                <span>Operating Hours Shift</span>
+                <span className="font-mono text-forest">{(draft.operating_hours_change ?? 0) > 0 ? `+${draft.operating_hours_change}` : (draft.operating_hours_change ?? 0)} hrs/day</span>
+              </div>
+              <input
+                type="range"
+                min={-4}
+                max={6}
+                value={draft.operating_hours_change ?? 0}
+                onChange={(e) => handleUpdate({ ...draft, operating_hours_change: Number(e.target.value) })}
+                className="w-full accent-forest cursor-pointer"
+              />
+              <span className="text-[10px] text-ink-muted block">Extends morning/late evening hours</span>
             </div>
           </div>
         )}
@@ -211,7 +222,7 @@ export function WhatIfSimulatorPanel({
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
               <div className="flex justify-between text-xs font-bold text-forest-deep">
-                <span>Raw Material / COGS Cost</span>
+                <span>Coffee Beans &amp; Dairy COGS</span>
                 <span className="font-mono text-forest">{draft.raw_material_change_pct > 0 ? `+${draft.raw_material_change_pct}` : draft.raw_material_change_pct}%</span>
               </div>
               <input
@@ -222,12 +233,12 @@ export function WhatIfSimulatorPanel({
                 onChange={(e) => handleUpdate({ ...draft, raw_material_change_pct: Number(e.target.value) })}
                 className="w-full accent-forest cursor-pointer"
               />
-              <span className="text-[10px] text-ink-muted block">Variable supply cost inflation</span>
+              <span className="text-[10px] text-ink-muted block">Milk, roast beans &amp; cup packaging cost</span>
             </div>
 
             <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
               <div className="flex justify-between text-xs font-bold text-forest-deep">
-                <span>Rent / Lease Adjustment</span>
+                <span>Tumakuru Rent / Lease</span>
                 <span className="font-mono text-forest">{draft.rent_change_pct > 0 ? `+${draft.rent_change_pct}` : draft.rent_change_pct}%</span>
               </div>
               <input
@@ -238,12 +249,12 @@ export function WhatIfSimulatorPanel({
                 onChange={(e) => handleUpdate({ ...draft, rent_change_pct: Number(e.target.value) })}
                 className="w-full accent-forest cursor-pointer"
               />
-              <span className="text-[10px] text-ink-muted block">Fixed commercial lease cost</span>
+              <span className="text-[10px] text-ink-muted block">Fixed commercial space rent</span>
             </div>
 
             <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
               <div className="flex justify-between text-xs font-bold text-forest-deep">
-                <span>Salaries &amp; Payroll Cost</span>
+                <span>Barista &amp; Staff Salaries</span>
                 <span className="font-mono text-forest">{draft.salary_change_pct > 0 ? `+${draft.salary_change_pct}` : draft.salary_change_pct}%</span>
               </div>
               <input
@@ -254,12 +265,44 @@ export function WhatIfSimulatorPanel({
                 onChange={(e) => handleUpdate({ ...draft, salary_change_pct: Number(e.target.value) })}
                 className="w-full accent-forest cursor-pointer"
               />
-              <span className="text-[10px] text-ink-muted block">Staff headcount &amp; wage shifts</span>
+              <span className="text-[10px] text-ink-muted block">Barista wages &amp; service staff payroll</span>
             </div>
 
             <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
               <div className="flex justify-between text-xs font-bold text-forest-deep">
-                <span>Marketing &amp; Ad Budget</span>
+                <span>Milk &amp; Bean Spoilage / Wastage</span>
+                <span className="font-mono text-rose-700">{(draft.product_wastage_change_pct ?? 0) > 0 ? `+${draft.product_wastage_change_pct}` : (draft.product_wastage_change_pct ?? 0)}%</span>
+              </div>
+              <input
+                type="range"
+                min={-10}
+                max={30}
+                value={draft.product_wastage_change_pct ?? 0}
+                onChange={(e) => handleUpdate({ ...draft, product_wastage_change_pct: Number(e.target.value) })}
+                className="w-full accent-rose-600 cursor-pointer"
+              />
+              <span className="text-[10px] text-ink-muted block">Unsold bakery items &amp; milk expiry</span>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
+              <div className="flex justify-between text-xs font-bold text-forest-deep">
+                <span>Delivery Commission Rate</span>
+                <span className="font-mono text-forest">{draft.delivery_commission_pct ?? 18}%</span>
+              </div>
+              <input
+                type="range"
+                min={10}
+                max={30}
+                value={draft.delivery_commission_pct ?? 18}
+                onChange={(e) => handleUpdate({ ...draft, delivery_commission_pct: Number(e.target.value) })}
+                className="w-full accent-forest cursor-pointer"
+              />
+              <span className="text-[10px] text-ink-muted block">Swiggy &amp; Zomato aggregator take rate</span>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2">
+              <div className="flex justify-between text-xs font-bold text-forest-deep">
+                <span>Local Marketing Budget</span>
                 <span className="font-mono text-forest">{draft.marketing_change_pct > 0 ? `+${draft.marketing_change_pct}` : draft.marketing_change_pct}%</span>
               </div>
               <input
@@ -270,23 +313,7 @@ export function WhatIfSimulatorPanel({
                 onChange={(e) => handleUpdate({ ...draft, marketing_change_pct: Number(e.target.value) })}
                 className="w-full accent-forest cursor-pointer"
               />
-              <span className="text-[10px] text-ink-muted block">Customer acquisition spend</span>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-sand/30 border border-sand-border space-y-2 sm:col-span-2 lg:col-span-1">
-              <div className="flex justify-between text-xs font-bold text-forest-deep">
-                <span>Supplier Delay Impact</span>
-                <span className="font-mono text-rose-700">{draft.supplier_delay_days} days</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={45}
-                value={draft.supplier_delay_days}
-                onChange={(e) => handleUpdate({ ...draft, supplier_delay_days: Number(e.target.value) })}
-                className="w-full accent-rose-600 cursor-pointer"
-              />
-              <span className="text-[10px] text-ink-muted block">Models revenue friction &amp; stockouts</span>
+              <span className="text-[10px] text-ink-muted block">College fest sponsorships &amp; Instagram ads</span>
             </div>
           </div>
         )}

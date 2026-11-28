@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.routers.analysis import router as analysis_router
 from app.routers.chat import router as chat_router
+from app.routers.coffee_survey import router as coffee_survey_router
 from app.routers.location import router as location_router
 
 settings = get_settings()
@@ -30,6 +31,7 @@ app.add_middleware(
 app.include_router(analysis_router)
 app.include_router(chat_router)
 app.include_router(location_router)
+app.include_router(coffee_survey_router)
 
 
 @app.get("/")

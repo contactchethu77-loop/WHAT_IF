@@ -59,6 +59,66 @@ export const apiClient = {
     return postJSON<ValidationFollowUpResponse>('/api/validate-followup', { pov, payload });
   },
 
+  getSurveyTemplateDownloadUrl(): string {
+    return `${API_BASE}/api/coffee/template`;
+  },
+
+  async getActiveDatasetInfo(): Promise<{
+    active_version_id: string;
+    last_updated: string;
+    filename: string;
+    customer_survey_count: number;
+    competitor_survey_count: number;
+    menu_items_count: number;
+    monthly_actuals_count: number;
+    has_supervised_actuals: boolean;
+    ml_model_name: string;
+    model_training_status: string;
+    prediction_data_source: string;
+  }> {
+    const res = await fetchWithLocalFallback('/api/coffee/active-dataset');
+    if (!res.ok) throw new Error('Failed to fetch active dataset info');
+    return res.json();
+  },
+
+  async uploadCoffeeSurvey(file: File): Promise<{
+    success: boolean;
+    message: string;
+    errors?: string[];
+    warnings?: string[];
+    new_version_id?: string;
+    retained_active_version?: string;
+    stats?: Record<string, unknown>;
+  }> {
+    const fd = new FormData();
+    fd.append('file', file);
+    const res = await fetchWithLocalFallback('/api/coffee/upload-survey', {
+      method: 'POST',
+      body: fd,
+    });
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(`Upload failed (${res.status}): ${err}`);
+    }
+    return res.json();
+  },
+
+  async getTumakuruBoundaryGeoJSON(): Promise<any> {
+    const res = await fetchWithLocalFallback('/api/coffee/boundary');
+    if (!res.ok) throw new Error('Failed to fetch Tumakuru boundary GeoJSON');
+    return res.json();
+  },
+
+  async validateTumakuruLocation(lat?: number | null, lng?: number | null, pin_code?: string | null): Promise<{
+    is_valid: boolean;
+    message: string;
+    city: string;
+    state: string;
+    country: string;
+  }> {
+    return postJSON('/api/coffee/validate-location', { lat, lng, pin_code });
+  },
+
   async uploadSpreadsheet(file: File): Promise<{ filename: string; row_count: number; columns: string[]; rows: Record<string, unknown>[] }> {
     const fd = new FormData();
     fd.append('file', file);
@@ -215,5 +275,40 @@ export const apiClient = {
     other_locations_count?: number;
   }) {
     return postJSON<LocationAIInsightsResponse>('/api/location/ai-insights', params);
+  },
+
+  getSurveyTemplateDownloadUrl(): string {
+    return `${API_BASE}/api/coffee/template`;
+  },
+
+  async getActiveDatasetInfo(): Promise<any> {
+    const res = await fetchWithLocalFallback('/api/coffee/active-dataset');
+    if (!res.ok) throw new Error(await res.text());
+    return res.json();
+  },
+
+  async uploadCoffeeSurvey(file: File): Promise<any> {
+    const form = new FormData();
+    form.append('file', file);
+    const res = await fetchWithLocalFallback('/api/coffee/upload-survey', {
+      method: 'POST',
+      body: form,
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      const errMsg = (data && (data.detail || data.message)) || 'Survey upload failed';
+      throw new Error(typeof errMsg === 'string' ? errMsg : JSON.stringify(errMsg));
+    }
+    return data;
+  },
+
+  async getTumakuruBoundaryGeoJSON(): Promise<any> {
+    const res = await fetchWithLocalFallback('/api/coffee/boundary');
+    if (!res.ok) throw new Error(await res.text());
+    return res.json();
+  },
+
+  async validateTumakuruLocation(lat: number, lng: number): Promise<{ valid: boolean; message: string; inside_polygon: boolean; pin_code_valid: boolean; ward_name?: string }> {
+    return postJSON('/api/coffee/validate-location', { lat, lng });
   },
 };

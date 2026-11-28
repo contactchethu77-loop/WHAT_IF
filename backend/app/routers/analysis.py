@@ -6,6 +6,7 @@ from app.schemas.business import (
     FullAnalysisResponse,
     MLForecastEndpointRequest,
     MLPredictionOutput,
+    ProductItemInput,
     ValidationFollowUpRequest,
     ValidationFollowUpResponse,
 )
@@ -15,6 +16,8 @@ from app.schemas.location import (
     MarketAnalysisRequest,
     NearbyBusinessesRequest,
 )
+from app.services.coffee_ml_engine import analyze_customer_demand, train_and_forecast_financials
+from app.services.dataset_manager import get_active_dataset_info, get_active_dataset_payload
 from app.services.db_service import persist_analysis_if_enabled
 from app.services.decision_engine import evaluate_final_decision
 from app.services.discovery_service import discover_nearby_businesses
@@ -27,6 +30,7 @@ from app.services.ml_prediction_engine import compute_ml_predictions
 from app.services.report_service import build_decision_pdf
 from app.services.risk_engine import categorize_risk, evaluate_full_risk
 from app.services.simulation_engine import build_five_scenarios
+from app.services.tumakuru_boundary import filter_competitors_within_tumakuru, validate_tumakuru_city_location
 from app.services.validation_followup import parse_uploaded_spreadsheet, validate_and_resolve_followups
 
 router = APIRouter(prefix="/api", tags=["WHATIF Core Simulation & Analysis"])
@@ -59,17 +63,21 @@ async def endpoint_full_analysis(req: FullAnalysisRequest) -> FullAnalysisRespon
             raise HTTPException(status_code=422, detail="new_business payload is required when pov=new_business")
         inp = req.new_business
         loc = inp.location
-        business_type = inp.business_idea
+        # Restrict strictly to Coffee Shop / Cafe in Tumakuru City
+        business_type = "Coffee Shop / Cafe"
+        inp.business_idea = "Coffee Shop / Cafe"
+        inp.business_domain = "food_and_beverage"
         business_desc = f"{inp.business_idea} ({inp.business_model})"
-        radius_m = inp.radius_m
+        radius_m = min(inp.radius_m or 2500, 5000)
     else:
         if req.existing_business is None:
             raise HTTPException(status_code=422, detail="existing_business payload is required when pov=existing_business")
         inp = req.existing_business
         loc = inp.location
-        business_type = inp.business_type
+        business_type = "Coffee Shop / Cafe"
+        inp.business_type = "Coffee Shop / Cafe"
         business_desc = f"{inp.business_type} — challenge: {inp.main_challenge}"
-        radius_m = inp.radius_m
+        radius_m = min(inp.radius_m or 2500, 5000)
 
     # 1. Geocode location if coordinates aren't already pinned by interactive map
     geo_warning: str | None = None
@@ -79,9 +87,9 @@ async def endpoint_full_analysis(req: FullAnalysisRequest) -> FullAnalysisRespon
     else:
         geo = await geocode_location(
             GeocodeRequest(
-                country=loc.country,
-                state=loc.state,
-                city=loc.city,
+                country="India",
+                state="Karnataka",
+                city="Tumakuru",
                 locality=loc.locality,
                 address=loc.address,
                 pin_code=loc.pin_code,
@@ -91,6 +99,35 @@ async def endpoint_full_analysis(req: FullAnalysisRequest) -> FullAnalysisRespon
         lat, lng = geo.lat, geo.lng
         loc_label = geo.formatted_address
         geo_warning = geo.warning
+
+    # 1.1 Strictly validate against Tumakuru City Municipal Corporation boundary
+    is_city_valid, boundary_msg = validate_tumakuru_city_location(lat, lng, loc.pin_code)
+    if not is_city_valid:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Location Restriction Error: {boundary_msg}",
+        )
+
+    # 1.2 Read active runtime Excel survey dataset
+    active_dataset = get_active_dataset_payload()
+    active_info = get_active_dataset_info()
+    cust_analytics = analyze_customer_demand(active_dataset.get("customer_survey", []))
+
+    # Populate menu items from active Excel dataset if not explicitly entered
+    if req.pov == "new_business" and not req.new_business.products and active_dataset.get("menu_unit_economics"):
+        req.new_business.products = [
+            ProductItemInput(
+                name=str(m["item_name"]),
+                unit_cost=float(m["ingredient_cost_inr"]) + float(m.get("packaging_cost_inr", 3.0)),
+                selling_price=float(m["selling_price_inr"]),
+                estimated_monthly_units=int(m.get("expected_daily_units", 40)) * 30,
+                initial_investment=round(req.new_business.available_investment / max(1, len(active_dataset["menu_unit_economics"])), 2),
+                category=str(m.get("category", "Beverage")),
+                target_customer_segment="Local Tumakuru Cafe Visitors",
+                demand_type="daily_habit" if "coffee" in str(m["item_name"]).lower() else "discretionary",
+            )
+            for m in active_dataset["menu_unit_economics"]
+        ]
 
     # 2. Live Map Discovery + Market Opportunity Analysis
     disc = await discover_nearby_businesses(
@@ -105,14 +142,17 @@ async def endpoint_full_analysis(req: FullAnalysisRequest) -> FullAnalysisRespon
             include_suppliers=True,
         )
     )
+    # Strictly validate every discovered competitor against Tumakuru City Corporation boundary
+    disc.businesses = filter_competitors_within_tumakuru(disc.businesses)
+
     mkt = await analyze_location_market(
         MarketAnalysisRequest(
             lat=lat,
             lng=lng,
             business_type=business_type,
             business_description=business_desc,
-            locality=loc.locality or loc.city,
-            city=loc.city,
+            locality=loc.locality or loc.city or "Tumakuru",
+            city="Tumakuru",
             radius_m=radius_m,
             pov=req.pov,
             businesses=disc.businesses,
@@ -158,11 +198,12 @@ async def endpoint_full_analysis(req: FullAnalysisRequest) -> FullAnalysisRespon
 
     # 6. 12-Month Statsmodels/Seasonal Forecasts & Machine Learning Projections
     forecasts = generate_12_month_forecast(business_type, fin, scenarios, req.pov)
-    ml_pred = compute_ml_predictions(
-        business_type=business_type,
-        financial_overview=fin,
-        uploaded_rows=inp.uploaded_rows if inp else None,
-        pov=req.pov,
+    # Genuinely trains/predicts using active validated Excel survey dataset
+    ml_pred = train_and_forecast_financials(
+        active_dataset=active_dataset,
+        monthly_revenue_baseline=float(fin["monthly_revenue"]),
+        monthly_expenses_baseline=float(fin["monthly_expenses"]),
+        break_even_revenue=float(fin["break_even_revenue"]),
     )
 
     # 7. Final Business Decision Engine (10 dimensions -> 4 verdicts)
@@ -242,6 +283,10 @@ async def endpoint_full_analysis(req: FullAnalysisRequest) -> FullAnalysisRespon
         ml_predictions=ml_pred,
         persisted_to_database=persisted,
         persistence_note=persist_note,
+        active_dataset_info=active_info,
+        customer_demand_analytics=cust_analytics,
+        tumakuru_boundary_verified=True,
+        city_corporation_notice="Verified Tumakuru City Municipal Corporation Urban Boundary (Wards 1–35)",
     )
 
 

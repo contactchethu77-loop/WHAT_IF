@@ -295,6 +295,10 @@ export interface WhatIfLevers {
   new_branch_expansion: boolean;
   increased_production_pct: number;
   additional_investment: number;
+  customer_retention_change_pct?: number;
+  product_wastage_change_pct?: number;
+  delivery_commission_pct?: number;
+  operating_hours_change?: number;
 }
 
 export interface ScenarioFinancials {
@@ -499,4 +503,31 @@ export interface FullAnalysisResponse {
   ml_predictions?: MLPredictionOutput;
   persisted_to_database: boolean;
   persistence_note: string;
+  active_dataset_info?: {
+    active_version_id: string;
+    last_updated: string;
+    filename: string;
+    customer_survey_count: number;
+    competitor_survey_count: number;
+    menu_items_count: number;
+    monthly_actuals_count: number;
+    has_supervised_actuals: boolean;
+    ml_model_name: string;
+    model_training_status: string;
+    prediction_data_source: string;
+  };
+  customer_demand_analytics?: {
+    respondent_count: number;
+    overall_interest_score: number;
+    preferred_products: Record<string, number>;
+    top_product: string;
+    spending_stats: { mean: number; median: number; min: number; max: number; std: number };
+    visit_frequency: { mean_per_week: number; heavy_users_pct: number };
+    time_slots: Record<string, number>;
+    channels: Record<string, number>;
+    segments: Record<string, number>;
+    importance: { ambience: number; wifi_work: number; quick_service: number };
+  };
+  tumakuru_boundary_verified?: boolean;
+  city_corporation_notice?: string;
 }

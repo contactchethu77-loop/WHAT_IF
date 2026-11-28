@@ -24,31 +24,46 @@ def apply_whatif_levers(
     other_fixed = max(0.0, fixed - rent - salaries)
     cogs = max(0.0, var_total - marketing)
 
-    # Demand + Sales + Price + Production effects
+    # Demand + Sales + Retention + Operating Hours effects
+    retention_mult = 1.0 + levers.customer_retention_change_pct * 0.004
+    hours_vol_mult = 1.0 + levers.operating_hours_change * 0.032
     volume_mult = (
         (1.0 + levers.sales_change_pct / 100.0)
         * (1.0 + levers.demand_change_pct / 100.0)
         * (1.0 + levers.increased_production_pct / 100.0 * 0.65)
+        * max(0.5, retention_mult)
+        * max(0.6, hours_vol_mult)
     )
     if levers.new_product_launch:
+        # Launch signature specialty cold-brew / artisan beverage line
         volume_mult *= 1.12
-        invest += 250000.0
+        invest += 75000.0
     if levers.new_branch_expansion:
         volume_mult *= 1.65
         rent *= 1.9
         salaries *= 1.85
         other_fixed *= 1.65
-        invest += 1800000.0
+        invest += 1200000.0
 
     # Supplier delay revenue drag (0.35% per delay day)
     delay_drag = max(0.70, 1.0 - levers.supplier_delay_days * 0.0035)
     price_mult = 1.0 + levers.price_change_pct / 100.0
 
+    # Wastage impact on raw material COGS
+    wastage_cost_mult = 1.0 + levers.product_wastage_change_pct * 0.0035
+    cogs_mult = (1.0 + levers.raw_material_change_pct / 100.0) * max(0.5, wastage_cost_mult)
+
+    # Operating hours on barista payroll
+    hours_sal_mult = 1.0 + levers.operating_hours_change * 0.018
+
+    # Delivery commission shift on variable delivery fees
+    deliv_comm_mult = 1.0 + levers.delivery_commission_pct * 0.008
+
     new_rev = round(base_rev * volume_mult * price_mult * delay_drag, 2)
-    new_cogs = round(cogs * volume_mult * (1.0 + levers.raw_material_change_pct / 100.0), 2)
+    new_cogs = round(cogs * volume_mult * cogs_mult, 2)
     new_rent = round(rent * (1.0 + levers.rent_change_pct / 100.0), 2)
-    new_sal = round(salaries * (1.0 + levers.salary_change_pct / 100.0), 2)
-    new_mkt = round(marketing * (1.0 + levers.marketing_change_pct / 100.0), 2)
+    new_sal = round(salaries * (1.0 + levers.salary_change_pct / 100.0) * max(0.6, hours_sal_mult), 2)
+    new_mkt = round(marketing * (1.0 + levers.marketing_change_pct / 100.0) * max(0.5, deliv_comm_mult), 2)
 
     new_fixed = round(new_rent + new_sal + other_fixed, 2)
     new_var = round(new_cogs + new_mkt, 2)
@@ -137,12 +152,13 @@ def build_five_scenarios(
     # [13] Sensitivity Analysis Engine: +10% perturbation per major driver
     base_profit = scenarios[0].monthly_profit
     probes = [
-        ("Sales Volume (+10%)", WhatIfLevers(sales_change_pct=10.0)),
-        ("Product Price (+10%)", WhatIfLevers(price_change_pct=10.0)),
-        ("Raw Material / COGS (+10%)", WhatIfLevers(raw_material_change_pct=10.0)),
-        ("Rent (+10%)", WhatIfLevers(rent_change_pct=10.0)),
-        ("Staff Salaries (+10%)", WhatIfLevers(salary_change_pct=10.0)),
-        ("Customer Demand (-10%)", WhatIfLevers(demand_change_pct=-10.0)),
+        ("Coffee Selling Price (+10%)", WhatIfLevers(price_change_pct=10.0)),
+        ("Coffee Beans & Milk COGS (+10%)", WhatIfLevers(raw_material_change_pct=10.0)),
+        ("Customer Demand (+10%)", WhatIfLevers(demand_change_pct=10.0)),
+        ("Store Commercial Rent (+10%)", WhatIfLevers(rent_change_pct=10.0)),
+        ("Barista Staff Salaries (+10%)", WhatIfLevers(salary_change_pct=10.0)),
+        ("Customer Retention (+10%)", WhatIfLevers(customer_retention_change_pct=10.0)),
+        ("Product Wastage & Spoilage (+10%)", WhatIfLevers(product_wastage_change_pct=10.0)),
     ]
     sensitivity: list[SensitivityDriver] = []
     for label, lv in probes:

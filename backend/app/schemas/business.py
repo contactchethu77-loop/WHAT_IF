@@ -113,6 +113,11 @@ class WhatIfLevers(BaseModel):
     new_branch_expansion: bool = False
     increased_production_pct: float = Field(default=0.0, ge=0, le=150)
     additional_investment: float = Field(default=0.0, ge=0)
+    # Coffee shop specific simulation levers
+    customer_retention_change_pct: float = Field(default=0.0, ge=-50, le=100)
+    product_wastage_change_pct: float = Field(default=0.0, ge=-80, le=150)
+    delivery_commission_pct: float = Field(default=0.0, ge=-20, le=30)
+    operating_hours_change: int = Field(default=0, ge=-8, le=10)
 
 
 class ScenarioFinancials(BaseModel):
@@ -330,3 +335,7 @@ class FullAnalysisResponse(BaseModel):
     ml_predictions: MLPredictionOutput | None = None
     persisted_to_database: bool
     persistence_note: str
+    active_dataset_info: dict[str, Any] | None = None
+    customer_demand_analytics: dict[str, Any] | None = None
+    tumakuru_boundary_verified: bool = True
+    city_corporation_notice: str = "Verified Tumakuru City Municipal Corporation Urban Boundary (Wards 1–35)"
