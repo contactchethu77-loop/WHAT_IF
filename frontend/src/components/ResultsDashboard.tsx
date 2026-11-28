@@ -20,6 +20,7 @@ import {
   Building2,
   CheckCircle2,
   ChevronRight,
+  Coffee,
   Compass,
   Download,
   Info,
@@ -292,6 +293,54 @@ export function ResultsDashboard({ data, onNavigate }: ResultsDashboardProps) {
               </span>
             </div>
           </div>
+
+          {/* Shopkeeper Daily Coffee Break-Even & Margin Summary */}
+          {(() => {
+            const avgCupPrice = 35;
+            const bepRevenue = Number(fin.break_even_revenue || 0);
+            const dailyBepCups = Math.max(1, Math.round(bepRevenue / avgCupPrice / 30));
+            const currentRevenue = Number(fin.monthly_revenue || 0);
+            const dailyCurrentCups = Math.max(1, Math.round(currentRevenue / avgCupPrice / 30));
+            const surplusCups = dailyCurrentCups - dailyBepCups;
+            return (
+              <div className="rounded-3xl bg-gradient-to-r from-emerald-900 via-forest-deep to-emerald-950 text-sand-warm p-6 shadow-card border border-emerald-700/50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent-green">
+                    <Coffee className="w-4 h-4" />
+                    <span>Tumakuru Coffee Shopkeeper Daily Target</span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-sand">
+                    Daily Break-Even Target: <span className="text-accent-green font-mono">{dailyBepCups} cups/day</span>
+                  </h3>
+                  <p className="text-xs text-sand/80 max-w-2xl leading-relaxed">
+                    You need to sell approximately <strong>{dailyBepCups} cups per day</strong> (~₹{(dailyBepCups * avgCupPrice).toLocaleString()}/day) to cover shop rent, staff wages, electricity, and milk.
+                    {surplusCups > 0 ? (
+                      <span className="text-accent-green font-semibold block mt-1">
+                        ✓ At your projected volume of {dailyCurrentCups} cups/day, you generate a healthy surplus of ~{surplusCups} profit cups every day!
+                      </span>
+                    ) : (
+                      <span className="text-amber-300 font-semibold block mt-1">
+                        ⚠️ Notice: Projected volume ({dailyCurrentCups} cups/day) is below break-even. Consider adding snacks or adjusting cup pricing.
+                      </span>
+                    )}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 shrink-0 text-center">
+                  <div className="bg-white/10 p-3.5 rounded-2xl border border-white/15">
+                    <span className="text-[10px] text-sand/70 uppercase block">Daily Cup Goal</span>
+                    <span className="text-xl font-extrabold text-accent-soft font-mono">{dailyCurrentCups}</span>
+                    <span className="text-[10px] text-sand/60 block">cups / day</span>
+                  </div>
+                  <div className="bg-white/10 p-3.5 rounded-2xl border border-white/15">
+                    <span className="text-[10px] text-sand/70 uppercase block">Daily Revenue</span>
+                    <span className="text-xl font-extrabold text-accent-soft font-mono">₹{Math.round(currentRevenue / 30).toLocaleString()}</span>
+                    <span className="text-[10px] text-sand/60 block">per day</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* 12-Month Trajectory Chart */}
           <div className="p-6 rounded-3xl bg-white border border-sand-border shadow-subtle space-y-4">

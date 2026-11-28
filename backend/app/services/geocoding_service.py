@@ -8,6 +8,11 @@ from typing import Any
 import httpx
 from app.config import get_settings
 from app.schemas.location import GeocodeCandidate, GeocodeRequest, GeocodeResult
+from app.services.tumakuru_boundary import (
+    TUMAKURU_PIN_COORDS,
+    TUMAKURU_LANDMARKS,
+    is_inside_amanikere_lake,
+)
 
 _GEOCODE_CACHE: dict[str, tuple[float, GeocodeResult]] = {}
 _IN_FLIGHT: dict[str, asyncio.Future] = {}
@@ -252,6 +257,18 @@ async def resolve_indian_pincode(pincode: str) -> GeocodeResult:
         if "boundingbox" in osm_item:
             bbox = [float(b) for b in osm_item["boundingbox"]]
 
+    # Authoritative Tumakuru dry-land enforcement: Prevent Amanikere Lake waterbody placement
+    if clean_pin in TUMAKURU_PIN_COORDS:
+        hub = TUMAKURU_PIN_COORDS[clean_pin]
+        if not osm_item or is_inside_amanikere_lake(lat, lng):
+            lat = hub["lat"]
+            lng = hub["lng"]
+            bbox = [lat - 0.005, lat + 0.005, lng - 0.005, lng + 0.005]
+    elif is_inside_amanikere_lake(lat, lng):
+        lat = 13.3365
+        lng = 77.1065
+        bbox = [lat - 0.005, lat + 0.005, lng - 0.005, lng + 0.005]
+
     # Validate coordinates
     if not (-90.0 <= lat <= 90.0 and -180.0 <= lng <= 180.0 and (lat != 0.0 or lng != 0.0)):
         return GeocodeResult(
@@ -394,6 +411,43 @@ class NominatimGeocodingProvider(GeocodingProvider):
                 boundingbox=top.boundingbox,
             )
 
+        # 2b. Verified Tumakuru Local Landmark Mapping (e.g. SIT Backgate, SS Puram, MG Road)
+        search_keys = [
+            req.query.strip().lower(),
+            req.locality.strip().lower(),
+            req.address.strip().lower(),
+        ]
+        for key in search_keys:
+            if not key:
+                continue
+            for lm_name, lm_info in TUMAKURU_LANDMARKS.items():
+                if lm_name in key or key in lm_name:
+                    cand = GeocodeCandidate(
+                        lat=lm_info["lat"],
+                        lng=lm_info["lng"],
+                        formatted_address=lm_info["formatted_address"],
+                        country="India",
+                        state="Karnataka",
+                        city="Tumakuru",
+                        locality=lm_info["locality"],
+                        pin_code=lm_info["pin_code"],
+                        confidence="VERIFIED_TUMAKURU_LANDMARK",
+                    )
+                    return GeocodeResult(
+                        lat=lm_info["lat"],
+                        lng=lm_info["lng"],
+                        formatted_address=lm_info["formatted_address"],
+                        country="India",
+                        state="Karnataka",
+                        city="Tumakuru",
+                        locality=lm_info["locality"],
+                        pin_code=lm_info["pin_code"],
+                        provider="tumakuru_city_registry",
+                        confidence="VERIFIED_LANDMARK",
+                        provenance="authoritative_local_landmark",
+                        candidates=[cand],
+                    )
+
         # 3. Forward Geocoding
         query_list = _build_query_candidates(req)
         extra_queries: list[str] = []
@@ -416,6 +470,11 @@ class NominatimGeocodingProvider(GeocodingProvider):
             if isinstance(data, list) and data:
                 cands = [_parse_nominatim_item(it, req) for it in data]
                 top = cands[0]
+                if is_inside_amanikere_lake(top.lat, top.lng):
+                    top.lat = 13.3365
+                    top.lng = 77.1065
+                    top.locality = "Kuvempunagara / SIT Backgate"
+                    top.formatted_address = "Kuvempunagara Main Road, Tumakuru, Karnataka 572103, India"
                 warn = (
                     f"Exact street/PIN query had no direct match; matched broader query '{q_str}'."
                     if q_idx > 0

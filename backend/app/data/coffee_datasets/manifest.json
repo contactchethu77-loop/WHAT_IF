@@ -1,5 +1,5 @@
 {
-  "active_version_id": "DS-20261128-083754",
+  "active_version_id": "DS-20261128-095542",
   "versions": [
     {
       "version_id": "DS-BASELINE-001",
@@ -229,6 +229,22 @@
       "version_id": "DS-20261128-083754",
       "created_at_utc": "2026-11-28T08:37:54.845114+00:00",
       "filename": "WHATIF_Tumakuru_CoffeeShop_Field_Survey_Template (3).xlsx",
+      "is_baseline": false,
+      "stats": {
+        "customer_survey_count": 12,
+        "competitor_survey_count": 6,
+        "menu_items_count": 8,
+        "monthly_actuals_count": 6,
+        "has_supervised_actuals": true
+      },
+      "validation_status": "VALIDATED",
+      "model_training_status": "Retrained & Activated Successfully",
+      "ml_model_name": "Random Forest & Ridge Regressor (Trained on Monthly Actuals)"
+    },
+    {
+      "version_id": "DS-20261128-095542",
+      "created_at_utc": "2026-11-28T09:55:42.374530+00:00",
+      "filename": "WHATIF_Tumakuru_CoffeeShop_Field_Survey_Template (7).xlsx",
       "is_baseline": false,
       "stats": {
         "customer_survey_count": 12,

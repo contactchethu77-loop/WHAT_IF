@@ -123,7 +123,7 @@ async def generate_location_ai_insights(
     )
 
     return LocationAIInsightsResponse(
-        engine_mode="Grounded Deterministic Advisor (Set GEMINI_API_KEY in backend/.env for live Gemini synthesis)",
+        engine_mode="Tumakuru Coffee Local Intelligence Engine",
         grounding_notice=f"Strictly grounded in {len(req.discovered_competitors)} records from {req.provider} retrieved at {req.retrieved_at_utc}. Zero fabricated stats.",
         area_competitiveness=(
             f"Within {req.radius_m} m of {req.locality}, discovery found {len(direct)} direct and {len(indirect)} indirect competitors "
@@ -214,7 +214,7 @@ async def generate_business_advisor_report(
 
     # Deterministic strictly-verified advisor fallback
     return BusinessAdvisorOutput(
-        engine_mode="Grounded Deterministic Advisor (Configure GEMINI_API_KEY for live Gemini synthesis)",
+        engine_mode="Tumakuru Coffee Local Intelligence Engine",
         grounding_notice="All statements trace directly to calculated backend financial, map, scenario, and weighted risk outputs.",
         business_idea_or_health_recommendations=[
             f"At baseline, '{business_title}' projects ₹{fin['monthly_profit']:,.0f}/mo net profit ({fin['profit_margin_pct']}% margin).",

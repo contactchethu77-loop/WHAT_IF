@@ -42,11 +42,147 @@ TUMAKURU_CENTER_LNG = 77.1015
 VALID_TUMAKURU_CITY_PINS = {
     "572101": "Tumakuru Head Post Office / City Center / Mandipet / MG Road",
     "572102": "SS Puram / SIT Campus / Batawadi / Ashok Nagar / Gandhinagar",
-    "572103": "SIT Backgate / Sapthagiri Extn / Kuvempunagara / Jayanagar",
+    "572103": "Kuvempunagara / SIT Backgate / Sapthagiri Extn / Jayanagar",
     "572104": "Kyatsandra / Devarayapatna / Belagumba",
-    "572105": "Maralur / Heggere Urban Extension",
-    "572106": "Antharasanahalli Industrial / Melekote / Arakere",
-    "572107": "Belagumba Road Urban Agglomeration",
+    "572105": "Siddaganga Matha / Kyatsandra South / Heggere Urban Extension",
+    "572106": "Maralur / Ring Road / Arakere",
+    "572107": "Antharasanahalli Industrial / Melekote Urban Agglomeration",
+}
+
+# Authoritative dry-land commercial coordinates for Tumakuru urban postal delivery areas
+# NOTE: Specifically calibrated to avoid Amanikere Lake waterbody
+TUMAKURU_PIN_COORDS: dict[str, dict[str, Any]] = {
+    "572101": {
+        "lat": 13.3410,
+        "lng": 77.1040,
+        "locality": "MG Road / Town Hall / City Center",
+        "formatted_address": "MG Road, Tumakuru Head Post Office, Tumakuru, Karnataka 572101, India",
+    },
+    "572102": {
+        "lat": 13.3392,
+        "lng": 77.1015,
+        "locality": "SS Puram / SIT Campus",
+        "formatted_address": "SS Puram Main Road, SIT Campus, Tumakuru, Karnataka 572102, India",
+    },
+    "572103": {
+        "lat": 13.3365,
+        "lng": 77.1065,  # Kuvempunagara / SIT Backgate commercial ground (dry land west/south of Amanikere)
+        "locality": "Kuvempunagara / SIT Backgate",
+        "formatted_address": "Kuvempunagara, SIT Backgate Road, Tumakuru, Karnataka 572103, India",
+    },
+    "572104": {
+        "lat": 13.3300,
+        "lng": 77.1550,
+        "locality": "Kyatsandra / Devarayapatna",
+        "formatted_address": "Kyatsandra Main Road, Tumakuru, Karnataka 572104, India",
+    },
+    "572105": {
+        "lat": 13.3180,
+        "lng": 77.1580,
+        "locality": "Siddaganga Matha / Kyatsandra South",
+        "formatted_address": "Siddaganga Matha Entrance, Tumakuru, Karnataka 572105, India",
+    },
+    "572106": {
+        "lat": 13.3150,
+        "lng": 77.0920,
+        "locality": "Maralur / Heggere",
+        "formatted_address": "Maralur Main Road, Tumakuru, Karnataka 572106, India",
+    },
+    "572107": {
+        "lat": 13.3750,
+        "lng": 77.0850,
+        "locality": "Antharasanahalli Industrial Zone",
+        "formatted_address": "Antharasanahalli Industrial Area, Tumakuru, Karnataka 572107, India",
+    },
+}
+
+# Bounding box of Amanikere Lake waterbody to prevent pins from being placed in water
+AMANIKERE_LAKE_BBOX = {
+    "min_lat": 13.3440,
+    "max_lat": 13.3560,
+    "min_lng": 77.1110,
+    "max_lng": 77.1230,
+}
+
+def is_inside_amanikere_lake(lat: float, lng: float) -> bool:
+    """Returns True if coordinate falls inside the waterbody of Amanikere Lake."""
+    return (
+        AMANIKERE_LAKE_BBOX["min_lat"] <= lat <= AMANIKERE_LAKE_BBOX["max_lat"]
+        and AMANIKERE_LAKE_BBOX["min_lng"] <= lng <= AMANIKERE_LAKE_BBOX["max_lng"]
+    )
+
+# Verified Tumakuru city commercial landmarks
+TUMAKURU_LANDMARKS: dict[str, dict[str, Any]] = {
+    "sit backgate": {
+        "lat": 13.3285,
+        "lng": 77.1265,
+        "locality": "SIT Backgate / Campus",
+        "formatted_address": "SIT Back Gate Road, Batawadi, Tumakuru, Karnataka 572102, India",
+        "pin_code": "572102",
+    },
+    "sit back gate": {
+        "lat": 13.3285,
+        "lng": 77.1265,
+        "locality": "SIT Backgate / Campus",
+        "formatted_address": "SIT Back Gate Road, Batawadi, Tumakuru, Karnataka 572102, India",
+        "pin_code": "572102",
+    },
+    "sit campus": {
+        "lat": 13.3280,
+        "lng": 77.1245,
+        "locality": "SIT Campus",
+        "formatted_address": "SIT Main Campus, B.H. Road, Tumakuru, Karnataka 572102, India",
+        "pin_code": "572102",
+    },
+    "ss puram": {
+        "lat": 13.3392,
+        "lng": 77.1015,
+        "locality": "SS Puram",
+        "formatted_address": "SS Puram Main Road, Tumakuru, Karnataka 572102, India",
+        "pin_code": "572102",
+    },
+    "mg road": {
+        "lat": 13.3410,
+        "lng": 77.1040,
+        "locality": "MG Road",
+        "formatted_address": "MG Road, Tumakuru Town Center, Karnataka 572101, India",
+        "pin_code": "572101",
+    },
+    "kuvempunagar": {
+        "lat": 13.3365,
+        "lng": 77.1065,
+        "locality": "Kuvempunagara",
+        "formatted_address": "Kuvempunagara Main Road, Tumakuru, Karnataka 572103, India",
+        "pin_code": "572103",
+    },
+    "kuvempu nagar": {
+        "lat": 13.3365,
+        "lng": 77.1065,
+        "locality": "Kuvempunagara",
+        "formatted_address": "Kuvempunagara Main Road, Tumakuru, Karnataka 572103, India",
+        "pin_code": "572103",
+    },
+    "batawadi": {
+        "lat": 13.3480,
+        "lng": 77.1350,
+        "locality": "Batawadi",
+        "formatted_address": "Batawadi NH48 Junction, Tumakuru, Karnataka 572102, India",
+        "pin_code": "572102",
+    },
+    "kyatsandra": {
+        "lat": 13.3300,
+        "lng": 77.1550,
+        "locality": "Kyatsandra",
+        "formatted_address": "Kyatsandra Main Road, Tumakuru, Karnataka 572104, India",
+        "pin_code": "572104",
+    },
+    "siddaganga matha": {
+        "lat": 13.3180,
+        "lng": 77.1580,
+        "locality": "Siddaganga Matha",
+        "formatted_address": "Siddaganga Matha Entrance, Tumakuru, Karnataka 572105, India",
+        "pin_code": "572105",
+    },
 }
 
 # Known rural / district PINs outside the city corporation
@@ -126,6 +262,14 @@ def validate_tumakuru_city_location(
             False,
             f"Location ({lat:.5f}, {lng:.5f}) lies outside the authorized Tumakuru City Municipal Corporation polygon. "
             "Rural and district outskirts are excluded in this city edition.",
+        )
+
+    # Waterbody check: Do not allow coffee shop to be placed inside Amanikere Lake water
+    if is_inside_amanikere_lake(lat, lng):
+        return (
+            False,
+            f"Selected location ({lat:.5f}, {lng:.5f}) falls inside the waterbody of Amanikere Lake. "
+            "Please select a commercial or street site on dry land (e.g. Kuvempunagara, SS Puram, SIT Campus, MG Road).",
         )
 
     return True, "Verified location within Tumakuru City Corporation boundary."

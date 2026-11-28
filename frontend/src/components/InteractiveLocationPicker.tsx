@@ -116,12 +116,25 @@ export function InteractiveLocationPicker({ value, onChange, title }: Interactiv
   // Clear stale coordinates whenever user edits text address fields
   const updateField = (patch: Partial<LocationInput>) => {
     setCandidates([]);
+    let nextAddress = value.address || '';
+    // Clear out stale Bengaluru/unrelated street addresses if locality or PIN is edited
+    if (patch.locality !== undefined || patch.pin_code !== undefined) {
+      if (
+        nextAddress.toLowerCase().includes('indiranagar') ||
+        nextAddress.toLowerCase().includes('bengaluru') ||
+        nextAddress.toLowerCase().includes('100 feet') ||
+        nextAddress.toLowerCase().includes('koramangala')
+      ) {
+        nextAddress = '';
+      }
+    }
     onChange({
       ...value,
       country: 'India',
       state: 'Karnataka',
       city: 'Tumakuru',
       ...patch,
+      address: patch.address !== undefined ? patch.address : nextAddress,
       lat: null,
       lng: null,
     });
@@ -134,6 +147,12 @@ export function InteractiveLocationPicker({ value, onChange, title }: Interactiv
 
     const cleanLat = Number(newLat.toFixed(6));
     const cleanLng = Number(newLng.toFixed(6));
+
+    // Reject coordinates falling inside Amanikere Lake waterbody
+    if (cleanLat >= 13.3440 && cleanLat <= 13.3560 && cleanLng >= 77.1110 && cleanLng <= 77.1230) {
+      setStatusMsg('❌ Waterbody Warning: Selected location falls inside Amanikere Lake. A coffee shop cannot be opened in the water. Please choose a dry land site.');
+      return;
+    }
 
     // Verify coordinates are strictly inside Tumakuru City Corporation boundary
     try {
@@ -484,6 +503,8 @@ export function InteractiveLocationPicker({ value, onChange, title }: Interactiv
           <span className="text-slate-600 font-medium">Quick Hubs:</span>
           {[
             { label: 'SIT Main Gate (572102)', lat: 13.3280, lng: 77.1245, locality: 'SIT Campus', pin: '572102' },
+            { label: 'SIT Backgate (572102)', lat: 13.3285, lng: 77.1265, locality: 'SIT Backgate', pin: '572102' },
+            { label: 'Kuvempunagara (572103)', lat: 13.3365, lng: 77.1065, locality: 'Kuvempunagara', pin: '572103' },
             { label: 'SS Puram Commercial (572102)', lat: 13.3392, lng: 77.1015, locality: 'SS Puram', pin: '572102' },
             { label: 'MG Road Center (572101)', lat: 13.3410, lng: 77.1040, locality: 'MG Road', pin: '572101' },
             { label: 'Batawadi NH48 (572102)', lat: 13.3480, lng: 77.1350, locality: 'Batawadi', pin: '572102' },

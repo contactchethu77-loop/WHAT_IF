@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertCircle, ArrowLeft, Loader2, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { AlertCircle, ArrowLeft, CheckCircle2, Loader2, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { apiClient } from '../api/client';
 import type {
   BusinessPOV,
@@ -133,15 +133,27 @@ export function MinimumInputForm({
 
         {pov === 'new_business' ? (
           <div className="space-y-5">
-            {/* Step A: Venture & Domain Identity */}
+            {/* Step A: Coffee Venture & Shop Format */}
             <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/30 p-4 space-y-4">
               <div className="text-xs font-extrabold uppercase tracking-wider text-emerald-900">
-                1. Coffee Venture Identity &amp; Target Model (Tumakuru City)
+                1. Coffee Shop Identity &amp; Setup (Tumakuru City)
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Venture Type *
+                    Coffee Shop / Cafe Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={newForm.business_idea}
+                    onChange={(e) => setNewForm({ ...newForm, business_idea: e.target.value })}
+                    placeholder="e.g., Sri Krishna Filter Coffee, SIT Campus Cafe"
+                    className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Shop Format *
                   </label>
                   <select
                     value={newForm.venture_type ?? 'local_business'}
@@ -153,37 +165,14 @@ export function MinimumInputForm({
                     }
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-medium"
                   >
-                    <option value="local_business">Local Coffee Shop / Physical Cafe</option>
-                    <option value="startup">Specialty Coffee Roastery &amp; Brand</option>
-                    <option value="hybrid_venture">Hybrid Cafe (Storefront + Delivery)</option>
+                    <option value="local_business">Fast-Service Filter Coffee &amp; Tea Counter (Darshini style)</option>
+                    <option value="startup">Specialty Coffee Shop &amp; Bakery Cafe (Seated Tables)</option>
+                    <option value="hybrid_venture">Express Kiosk / Takeaway Counter (Near College / Bus Stand)</option>
                   </select>
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Business / Startup Idea *
-                  </label>
-                  <input
-                    type="text"
-                    value={newForm.business_idea}
-                    onChange={(e) => setNewForm({ ...newForm, business_idea: e.target.value })}
-                    placeholder="e.g., Specialty Coffee Shop & Cafe (Tumakuru)"
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Domain / Industry Sector *
-                  </label>
-                  <input
-                    type="text"
-                    readOnly
-                    value="Food & Beverage / Coffee Shop & Cafe (Tumakuru)"
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-100 text-slate-700 font-semibold cursor-not-allowed"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Offering Type *
+                    Main Offerings *
                   </label>
                   <select
                     value={newForm.offering_type}
@@ -192,8 +181,8 @@ export function MinimumInputForm({
                     }
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   >
-                    <option value="product">Coffee Beverages &amp; Cafe Fare</option>
-                    <option value="both">Cafe Beverages + Coffee Roastery Experience</option>
+                    <option value="product">Traditional Filter Coffee, Tea &amp; Milk Beverages</option>
+                    <option value="both">Coffee, Tea + Snacks (Bun Maska, Samosa, Sandwiches)</option>
                   </select>
                 </div>
               </div>
@@ -201,34 +190,34 @@ export function MinimumInputForm({
               <div className="grid sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Primary Product / Flagship Service *
+                    Signature Beverage / Flagship Item *
                   </label>
                   <input
                     type="text"
                     value={newForm.primary_product_or_service ?? ''}
                     onChange={(e) => setNewForm({ ...newForm, primary_product_or_service: e.target.value })}
-                    placeholder="e.g., South Indian Filter Coffee & Espresso"
+                    placeholder="e.g., South Indian Filter Coffee, Belgian Cold Coffee, Ginger Chai"
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Target Audience / Customer Segment *
+                    Target Customers *
                   </label>
                   <input
                     type="text"
                     value={newForm.target_audience ?? ''}
                     onChange={(e) => setNewForm({ ...newForm, target_audience: e.target.value })}
-                    placeholder="e.g., SIT Students, Faculty, Tech Professionals, Families"
+                    placeholder="e.g., SIT Students, Morning Walkers, Office Commuters, Families"
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Operating Channel *
+                    Sales Mode *
                   </label>
                   <select
-                    value={newForm.operating_channel ?? 'omnichannel'}
+                    value={newForm.operating_channel ?? 'offline_physical'}
                     onChange={(e) =>
                       setNewForm({
                         ...newForm,
@@ -237,16 +226,16 @@ export function MinimumInputForm({
                     }
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   >
-                    <option value="offline_physical">Offline Physical Walk-In</option>
-                    <option value="omnichannel">Omnichannel (Storefront + Swiggy/Zomato Delivery)</option>
-                    <option value="online_delivery">Delivery &amp; Takeaway Focused</option>
+                    <option value="offline_physical">Counter Walk-In &amp; Takeaway (Most Common)</option>
+                    <option value="omnichannel">Dine-in Tables + Takeaway + Swiggy/Zomato Delivery</option>
+                    <option value="online_delivery">Delivery &amp; Cloud Counter Focused</option>
                   </select>
                 </div>
               </div>
             </div>
 
             <InteractiveLocationPicker
-              title="2. Proposed Location (Country, State, City, Locality + Interactive Map Pin for Competitor Research)"
+              title="2. Proposed Coffee Shop Location in Tumakuru (Locality, Street, PIN & Map Marker)"
               value={newForm.location}
               onChange={(loc) => setNewForm({ ...newForm, location: loc })}
             />
@@ -254,41 +243,41 @@ export function MinimumInputForm({
             {/* Step B: Financial & Operational Parameters */}
             <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-4">
               <div className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
-                3. Capital, Revenue Model &amp; Operating Parameters
+                3. Shopkeeper Budget, Rent &amp; Staff Costs
               </div>
               <div className="grid sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Available Investment (₹ INR) *
+                    Available Investment Budget (₹ INR) *
                   </label>
                   <input
                     type="number"
                     value={newForm.available_investment ? newForm.available_investment : ''}
-                    placeholder="e.g., 1800000"
+                    placeholder="e.g., 500000 (deposit, counter, machine, furniture)"
                     onChange={(e) => setNewForm({ ...newForm, available_investment: Number(e.target.value) })}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Preferred Business Model *
+                    Expected Sales Model *
                   </label>
                   <input
                     type="text"
                     value={newForm.business_model}
                     onChange={(e) => setNewForm({ ...newForm, business_model: e.target.value })}
-                    placeholder="e.g., Dine-in Cafe + Delivery + Takeaway"
+                    placeholder="e.g., Daily cash counter sales + evening snacks rush"
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Expected Monthly Profit Target (₹ INR) *
+                    Target Monthly Net Profit (₹ INR) *
                   </label>
                   <input
                     type="number"
                     value={newForm.expected_monthly_profit ? newForm.expected_monthly_profit : ''}
-                    placeholder="e.g., 135000"
+                    placeholder="e.g., 60000 or 100000"
                     onChange={(e) => setNewForm({ ...newForm, expected_monthly_profit: Number(e.target.value) })}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   />
@@ -298,14 +287,14 @@ export function MinimumInputForm({
               <div className="grid sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Planned Team Size (Headcount)
+                    Helpers &amp; Workers (Baristas, Cleaning, Service)
                   </label>
                   <input
                     type="number"
                     min={1}
-                    max={500}
+                    max={50}
                     value={newForm.planned_team_size ?? ''}
-                    placeholder="e.g., 4"
+                    placeholder="e.g., 2 (master barista + helper)"
                     onChange={(e) =>
                       setNewForm({
                         ...newForm,
@@ -317,13 +306,13 @@ export function MinimumInputForm({
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Monthly Rent / Cloud Budget (₹ INR)
+                    Monthly Shop Rent in Tumakuru (₹ INR)
                   </label>
                   <input
                     type="number"
                     min={0}
                     value={newForm.target_monthly_rent ?? ''}
-                    placeholder="Optional — leave blank for benchmark"
+                    placeholder="e.g., 25000 (average Tumakuru rent is ₹20k–₹40k)"
                     onChange={(e) =>
                       setNewForm({
                         ...newForm,
@@ -335,10 +324,10 @@ export function MinimumInputForm({
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Planned Launch Timeline
+                    Opening Timeline
                   </label>
                   <select
-                    value={newForm.launch_timeline ?? '3-6 months'}
+                    value={newForm.launch_timeline ?? '1-3 months'}
                     onChange={(e) => setNewForm({ ...newForm, launch_timeline: e.target.value })}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   >
@@ -429,7 +418,7 @@ export function MinimumInputForm({
 
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                     <input
-                      placeholder="Category (e.g. Beverage, Bakery, SaaS)"
+                      placeholder="Category (e.g., Hot Coffee, Chai, Cold Drink, Snack)"
                       value={prod.category ?? ''}
                       onChange={(e) => {
                         const next = [...newForm.products];
@@ -460,15 +449,14 @@ export function MinimumInputForm({
                       }}
                       className="px-2.5 py-1.5 border border-slate-200 rounded-lg bg-slate-50"
                     >
-                      <option value="auto">Demand Type: Auto-Detect</option>
-                      <option value="essential_repeat">Essential Repeat Purchase</option>
-                      <option value="daily_habit">Daily Habit / High Frequency</option>
-                      <option value="discretionary">Discretionary / Premium</option>
-                      <option value="seasonal_impulse">Seasonal / Impulse</option>
-                      <option value="b2b_contract">B2B / Recurring Contract</option>
+                      <option value="auto">Demand Routine: Daily Coffee Habit</option>
+                      <option value="daily_habit">Daily Habit (Morning / Evening Drinkers)</option>
+                      <option value="essential_repeat">Daily Repeat Customer</option>
+                      <option value="discretionary">Specialty / Afternoon Treat</option>
+                      <option value="seasonal_impulse">Impulse Snack / Cold Drink</option>
                     </select>
                     <input
-                      placeholder="Differentiation / Edge (optional)"
+                      placeholder="Specialty (e.g., Pure Nandini milk, Chikmagalur beans)"
                       value={prod.differentiation_note ?? ''}
                       onChange={(e) => {
                         const next = [...newForm.products];
@@ -487,13 +475,13 @@ export function MinimumInputForm({
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  1. What type of business do you operate? *
+                  1. Current Coffee Shop Format *
                 </label>
                 <input
                   type="text"
                   value={exForm.business_type}
                   onChange={(e) => setExForm({ ...exForm, business_type: e.target.value })}
-                  placeholder="e.g., Supermarket, Clothing Store, Pharmacy..."
+                  placeholder="e.g., Filter Coffee Darshini, College Road Cafe, Tea & Coffee Stall"
                   className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"
                 />
               </div>
@@ -505,7 +493,7 @@ export function MinimumInputForm({
                   <input
                     type="number"
                     value={exForm.monthly_revenue ? exForm.monthly_revenue : ''}
-                    placeholder="e.g., 650000"
+                    placeholder="e.g., 450000"
                     onChange={(e) => setExForm({ ...exForm, monthly_revenue: Number(e.target.value) })}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"
                   />
@@ -517,7 +505,7 @@ export function MinimumInputForm({
                   <input
                     type="number"
                     value={exForm.monthly_expenses ? exForm.monthly_expenses : ''}
-                    placeholder="e.g., 490000"
+                    placeholder="e.g., 340000 (rent, milk, staff, electricity)"
                     onChange={(e) => setExForm({ ...exForm, monthly_expenses: Number(e.target.value) })}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"
                   />
@@ -540,7 +528,7 @@ export function MinimumInputForm({
                   type="text"
                   value={exForm.main_challenge}
                   onChange={(e) => setExForm({ ...exForm, main_challenge: e.target.value })}
-                  placeholder="e.g., Rising dairy/bean costs and low afternoon footfall"
+                  placeholder="e.g., Rising milk prices, high shop rent, low afternoon footfall"
                   className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"
                 />
               </div>
@@ -552,7 +540,7 @@ export function MinimumInputForm({
                   type="text"
                   value={exForm.desired_improvement}
                   onChange={(e) => setExForm({ ...exForm, desired_improvement: e.target.value })}
-                  placeholder="e.g., Increase net profit margin by 15% and grow takeaway orders"
+                  placeholder="e.g., Increase daily cup sales by 20% and reduce milk wastage"
                   className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"
                 />
               </div>
@@ -581,16 +569,16 @@ export function MinimumInputForm({
           </div>
         </div>
 
-        {/* Dynamic Follow-Up Question Engine Drawer */}
+        {/* Coffee Shop Recommendations & Field Checks Drawer */}
         {followUpState && (
-          <div className="rounded-xl border-2 border-indigo-300 bg-indigo-50/70 p-5 space-y-4">
+          <div className="rounded-xl border-2 border-emerald-300 bg-emerald-50/70 p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-bold text-indigo-950">
-                <Sparkles className="w-4 h-4 text-indigo-600" />
-                Dynamic Follow-Up Question Engine &amp; Missing-Data Router
+              <div className="flex items-center gap-2 text-sm font-bold text-forest-deep">
+                <Sparkles className="w-4 h-4 text-emerald-600" />
+                💡 Local Coffee Shop Advice &amp; Field Checks
               </div>
-              <span className="text-[11px] font-semibold text-indigo-700 bg-white px-2.5 py-0.5 rounded-full border border-indigo-200">
-                Minimal Targeted Follow-Ups Only
+              <span className="text-[11px] font-semibold text-emerald-800 bg-white px-2.5 py-0.5 rounded-full border border-emerald-200">
+                Tumakuru Benchmarks Applied
               </span>
             </div>
 
