@@ -41,6 +41,47 @@ async function fetchWithLocalFallback(path: string, init?: RequestInit): Promise
   }
 }
 
+function formatApiError(path: string, status: number, errText: string): string {
+  try {
+    const parsed = JSON.parse(errText);
+    if (parsed && Array.isArray(parsed.detail)) {
+      const messages: string[] = [];
+      for (const item of parsed.detail) {
+        const field = Array.isArray(item.loc) ? item.loc[item.loc.length - 1] : '';
+        if (field === 'business_idea') {
+          messages.push('Please enter your Coffee Shop Name (at least 2 characters).');
+        } else if (field === 'available_investment') {
+          messages.push('Please enter an Available Startup Budget greater than ₹0 (e.g. ₹5,00,000).');
+        } else if (field === 'business_model') {
+          messages.push('Please enter your Coffee Shop Sales Model (e.g. Counter sales + takeaway).');
+        } else if (field === 'expected_monthly_profit') {
+          messages.push('Please enter your Target Monthly Profit (₹).');
+        } else if (field === 'business_type') {
+          messages.push('Please enter your Coffee Shop Format.');
+        } else if (field === 'monthly_revenue') {
+          messages.push('Please enter Current Monthly Revenue (₹).');
+        } else if (field === 'monthly_expenses') {
+          messages.push('Please enter Current Monthly Expenses (₹).');
+        } else if (field === 'main_challenge') {
+          messages.push('Please describe your main business challenge (e.g. milk/coffee price inflation).');
+        } else if (field === 'desired_improvement') {
+          messages.push('Please specify your desired improvement goal.');
+        } else if (item.msg) {
+          messages.push(item.msg);
+        }
+      }
+      if (messages.length > 0) {
+        return messages.join(' ');
+      }
+    } else if (parsed && typeof parsed.detail === 'string') {
+      return parsed.detail;
+    }
+  } catch {
+    // If not json, fall through
+  }
+  return errText || `Request to ${path} failed with status ${status}.`;
+}
+
 async function postJSON<T>(path: string, body: unknown): Promise<T> {
   const res = await fetchWithLocalFallback(path, {
     method: 'POST',
@@ -49,7 +90,7 @@ async function postJSON<T>(path: string, body: unknown): Promise<T> {
   });
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(`API ${path} failed (${res.status}): ${errText}`);
+    throw new Error(formatApiError(path, res.status, errText));
   }
   return res.json() as Promise<T>;
 }

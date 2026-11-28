@@ -66,9 +66,44 @@ export function MinimumInputForm({
     setNewForm({ ...newForm, products: [...newForm.products, empty] });
   };
 
+  const validateFormBeforeSubmit = (): boolean => {
+    if (pov === 'new_business') {
+      if (!newForm.business_idea || newForm.business_idea.trim().length < 2) {
+        onError('Please enter your Coffee Shop Name (e.g., "Tumakuru Filter Coffee & Cafe").');
+        return false;
+      }
+      if (!newForm.available_investment || newForm.available_investment <= 0) {
+        onError('Please enter an Available Startup Budget greater than ₹0 (e.g., ₹5,00,000).');
+        return false;
+      }
+      if (!newForm.business_model || newForm.business_model.trim().length < 2) {
+        newForm.business_model = 'Counter Walk-In & Takeaway Sales';
+      }
+      if (!newForm.expected_monthly_profit || newForm.expected_monthly_profit <= 0) {
+        newForm.expected_monthly_profit = Math.round(newForm.available_investment * 0.1);
+      }
+    } else {
+      if (!exForm.business_type || exForm.business_type.trim().length < 2) {
+        onError('Please enter your Operating Coffee Shop Type or Name.');
+        return false;
+      }
+      if (!exForm.monthly_revenue || exForm.monthly_revenue <= 0) {
+        onError('Please enter your Current Monthly Revenue (₹).');
+        return false;
+      }
+      if (!exForm.monthly_expenses || exForm.monthly_expenses <= 0) {
+        onError('Please enter your Current Monthly Operating Expenses (₹).');
+        return false;
+      }
+    }
+    return true;
+  };
+
   const handleValidateAndProceed = async () => {
-    setCheckingFollowUp(true);
     onError('');
+    if (!validateFormBeforeSubmit()) return;
+
+    setCheckingFollowUp(true);
     try {
       const currentPayload =
         pov === 'new_business'
@@ -94,6 +129,9 @@ export function MinimumInputForm({
   };
 
   const runDirectlyWithAnswers = async () => {
+    onError('');
+    if (!validateFormBeforeSubmit()) return;
+
     if (pov === 'new_business') {
       await onSubmitAnalysis({ new_business: { ...newForm, follow_up_answers: followAnswers } });
     } else {
@@ -269,6 +307,18 @@ export function MinimumInputForm({
                     placeholder="e.g., Daily cash counter sales + evening snacks rush"
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   />
+                  <div className="flex flex-wrap gap-1 mt-1 text-[10px]">
+                    {['Counter & Takeaway', 'Dine-in Cafe + Delivery', 'College Kiosk'].map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setNewForm({ ...newForm, business_model: m })}
+                        className="px-1.5 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-700"
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
