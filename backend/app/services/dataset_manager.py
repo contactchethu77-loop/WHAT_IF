@@ -75,22 +75,25 @@ def get_active_dataset_info() -> dict[str, Any]:
         version_entry = manifest["versions"][-1]
 
     stats = version_entry.get("stats", {}) if version_entry else {}
+    payload = get_active_dataset_payload()
     return {
         "active_version_id": active_id,
         "last_updated": version_entry.get("created_at_utc") if version_entry else datetime.now(timezone.utc).isoformat(),
         "filename": version_entry.get("filename", TEMPLATE_FILENAME) if version_entry else TEMPLATE_FILENAME,
-        "customer_survey_count": stats.get("customer_survey_count", 0),
-        "competitor_survey_count": stats.get("competitor_survey_count", 0),
-        "menu_items_count": stats.get("menu_items_count", 0),
-        "monthly_actuals_count": stats.get("monthly_actuals_count", 0),
-        "has_supervised_actuals": stats.get("has_supervised_actuals", False),
-        "ml_model_name": version_entry.get("ml_model_name", "Ridge Regressor") if version_entry else "Ridge Regressor",
+        "customer_survey_count": stats.get("customer_survey_count", len(payload.get("customer_survey", []))),
+        "competitor_survey_count": stats.get("competitor_survey_count", len(payload.get("competitor_survey", []))),
+        "menu_items_count": stats.get("menu_items_count", len(payload.get("menu_unit_economics", []))),
+        "monthly_actuals_count": stats.get("monthly_actuals_count", len(payload.get("monthly_actuals", []))),
+        "has_supervised_actuals": stats.get("has_supervised_actuals", bool(payload.get("monthly_actuals"))),
+        "ml_model_name": version_entry.get("ml_model_name", "Random Forest & Ridge Regressor (Trained on Monthly Actuals)") if version_entry else "Random Forest & Ridge Regressor (Trained on Monthly Actuals)",
         "model_training_status": version_entry.get("model_training_status", "Active") if version_entry else "Active",
         "prediction_data_source": (
             "Empirical Field Survey + Supervised Monthly Actuals"
-            if stats.get("has_supervised_actuals")
+            if stats.get("has_supervised_actuals") or payload.get("monthly_actuals")
             else "Calibrated Field Survey & Menu Economics Regressor"
         ),
+        "menu_items": payload.get("menu_unit_economics", []),
+        "startup_assumptions": payload.get("startup_assumptions", {}),
     }
 
 

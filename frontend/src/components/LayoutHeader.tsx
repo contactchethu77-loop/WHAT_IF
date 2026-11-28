@@ -1,8 +1,8 @@
 import React from 'react';
-import { Compass, Globe, LayoutDashboard, MapPin, ShieldAlert, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { Compass, Globe, LayoutDashboard, Lock, MapPin, ShieldAlert, SlidersHorizontal, Sparkles } from 'lucide-react';
 import type { BusinessPOV } from '../types/whatif';
 
-export type ActiveView = 'landing' | 'inputs' | 'dashboard' | 'map' | 'whatif' | 'risk' | 'ml';
+export type ActiveView = 'landing' | 'inputs' | 'dashboard' | 'map' | 'whatif' | 'risk' | 'ml' | 'admin';
 
 interface LayoutHeaderProps {
   activeView: ActiveView;
@@ -181,6 +181,19 @@ export function LayoutHeader({
 
         {/* Right: Language Selector + Get Started / POV Badge */}
         <div className="flex items-center gap-3">
+          {/* Admin quick access button */}
+          <button
+            onClick={() => onNavigate('admin')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition border ${
+              activeView === 'admin'
+                ? 'bg-sand text-forest-deep border-sand shadow-sm'
+                : 'bg-forest/80 text-sand/80 hover:text-sand border-forest-border hover:bg-forest'
+            }`}
+            title="Admin Dataset & Survey Management (Password Protected)"
+          >
+            <Lock className="w-3 h-3 text-accent-green" />
+            <span>Admin</span>
+          </button>
           {/* Multilingual Selector (EN / KN / HI) */}
           <div className="flex items-center bg-forest border border-forest-border rounded-xl p-0.5 text-xs">
             <div className="px-1.5 text-sand/60 hidden sm:block">

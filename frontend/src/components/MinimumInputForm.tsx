@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AlertCircle, ArrowLeft, CheckCircle2, Coffee, Download, FileSpreadsheet, Loader2, Plus, Sparkles, Trash2, UploadCloud } from 'lucide-react';
+import { useState } from 'react';
+import { AlertCircle, ArrowLeft, Loader2, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { apiClient } from '../api/client';
 import type {
   BusinessPOV,
@@ -32,85 +32,23 @@ export function MinimumInputForm({
   const [newForm, setNewForm] = useState<NewBusinessInput>({
     ...initialNew,
     business_domain: 'Food & Beverage / Coffee Shop & Cafe (Tumakuru)',
-    business_idea: initialNew.business_idea || 'Specialty Coffee Shop & Cafe (Tumakuru)',
-    primary_product_or_service: initialNew.primary_product_or_service || 'South Indian Filter Coffee, Espresso & Cold Brew',
-    target_audience: initialNew.target_audience || 'College Students (SIT), Faculty, Tech Working Professionals & Families in Tumakuru',
+    business_idea: initialNew.business_idea ?? '',
+    primary_product_or_service: initialNew.primary_product_or_service ?? '',
+    target_audience: initialNew.target_audience ?? '',
   });
   const [exForm, setExForm] = useState<ExistingBusinessInput>({
     ...initialExisting,
-    business_type: initialExisting.business_type || 'Coffee Shop / Cafe (Tumakuru)',
+    business_type: initialExisting.business_type ?? '',
   });
-  const [activeDataset, setActiveDataset] = useState<any>(null);
-  const [surveyUploading, setSurveyUploading] = useState(false);
-  const [surveyError, setSurveyError] = useState<string | null>(null);
-  const [surveySuccessMsg, setSurveySuccessMsg] = useState<string | null>(null);
   const [followUpState, setFollowUpState] = useState<ValidationFollowUpResponse | null>(null);
   const [followAnswers, setFollowAnswers] = useState<Record<string, string>>({});
-  const [uploadStatus, setUploadStatus] = useState<string>('');
   const [checkingFollowUp, setCheckingFollowUp] = useState(false);
-
-  useEffect(() => {
-    apiClient.getActiveDatasetInfo()
-      .then(setActiveDataset)
-      .catch((e) => console.warn('Could not load initial active dataset info:', e));
-  }, []);
-
-  const handleCoffeeSurveyUpload = async (file: File) => {
-    setSurveyUploading(true);
-    setSurveyError(null);
-    setSurveySuccessMsg(null);
-    try {
-      const res = await apiClient.uploadCoffeeSurvey(file);
-      setActiveDataset(res.dataset_info);
-      setSurveySuccessMsg(res.message || `Activated dataset ${res.dataset_info.active_version_id}`);
-      if (res.parsed_summary?.menu_items?.length) {
-        setNewForm((prev) => ({
-          ...prev,
-          products: res.parsed_summary.menu_items.map((m: any) => ({
-            name: m.item_name,
-            unit_cost: m.unit_cogs,
-            selling_price: m.selling_price,
-            estimated_monthly_units: Math.round((m.estimated_daily_volume || 40) * 30),
-            initial_investment: null,
-            category: m.category,
-            target_customer_segment: m.target_segment || 'Tumakuru Coffee Drinkers',
-            demand_type: 'daily_habit',
-            differentiation_note: `Gross Margin: ₹${(m.selling_price - m.unit_cogs).toFixed(1)} (${m.margin_pct}%)`,
-          })),
-        }));
-      }
-      if (res.parsed_summary?.startup_assumptions) {
-        const sa = res.parsed_summary.startup_assumptions;
-        setNewForm((prev) => ({
-          ...prev,
-          available_investment: sa.initial_capital_inr || prev.available_investment,
-          target_monthly_rent: sa.monthly_rent_inr || prev.target_monthly_rent,
-          planned_team_size: sa.staff_headcount || prev.planned_team_size,
-        }));
-      }
-    } catch (e: any) {
-      setSurveyError(e?.message || 'Failed to upload coffee survey workbook');
-    } finally {
-      setSurveyUploading(false);
-    }
-  };
 
   const activeRadius = pov === 'new_business' ? newForm.radius_m : exForm.radius_m;
 
   const setRadius = (r: number) => {
     if (pov === 'new_business') setNewForm({ ...newForm, radius_m: r });
     else setExForm({ ...exForm, radius_m: r });
-  };
-
-  const handleFileUpload = async (file: File) => {
-    try {
-      const res = await apiClient.uploadSpreadsheet(file);
-      if (pov === 'new_business') setNewForm({ ...newForm, uploaded_rows: res.rows });
-      else setExForm({ ...exForm, uploaded_rows: res.rows });
-      setUploadStatus(`Loaded ${res.row_count} rows from ${res.filename} (${res.columns.join(', ')})`);
-    } catch (e) {
-      setUploadStatus(`Upload error: ${e instanceof Error ? e.message : 'Invalid file'}`);
-    }
   };
 
   const addProduct = () => {
@@ -191,108 +129,6 @@ export function MinimumInputForm({
               ? 'Evaluate your coffee shop idea, understand customer demand, analyse nearby coffee shops, estimate investment and predict business performance before investing in Tumakuru City.'
               : 'Diagnose coffee cup margins, milk/bean cost inflation, footfall shifts, and customer retention for your operating cafe.'}
           </p>
-        </div>
-
-        {/* Tumakuru Coffee Field Survey & Dataset Manager Panel */}
-        <div className="rounded-2xl border-2 border-emerald-300 bg-gradient-to-r from-emerald-50 via-sand-50 to-emerald-50/60 p-5 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-forest text-sand flex items-center justify-center font-bold">
-                <Coffee className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-sm font-extrabold text-forest-deep flex items-center gap-2">
-                  Tumakuru Coffee Shop Field Survey &amp; Dataset Manager
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 uppercase">
-                    {activeDataset?.active_version_id || 'DS-BASELINE-001'}
-                  </span>
-                </h3>
-                <p className="text-xs text-ink-muted">
-                  Powered by 6-sheet field survey: Customer Survey, Competitor Saturation, Menu Unit Economics, and Monthly Actuals.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <a
-                href={apiClient.getSurveyTemplateDownloadUrl()}
-                download="WHATIF_Tumakuru_CoffeeShop_Field_Survey_Template.xlsx"
-                className="px-3 py-1.5 rounded-lg bg-white border border-sand-border text-forest text-xs font-bold hover:bg-sand/30 inline-flex items-center gap-1.5 shadow-sm"
-              >
-                <Download className="w-3.5 h-3.5" /> Download Template (.xlsx)
-              </a>
-
-              <label className="px-3.5 py-1.5 rounded-lg bg-forest hover:bg-forest-deep text-sand text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm">
-                {surveyUploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <UploadCloud className="w-3.5 h-3.5" />}
-                <span>Upload Field Survey (.xlsx)</span>
-                <input
-                  type="file"
-                  accept=".xlsx"
-                  className="hidden"
-                  disabled={surveyUploading}
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    if (f) handleCoffeeSurveyUpload(f);
-                  }}
-                />
-              </label>
-            </div>
-          </div>
-
-          {/* Active Dataset Stats Strip */}
-          {activeDataset && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 text-[11px] pt-1">
-              <div className="bg-white/80 p-2 rounded-lg border border-emerald-200">
-                <span className="text-slate-500 block">Active Version</span>
-                <span className="font-extrabold text-forest">{activeDataset.active_version_id}</span>
-              </div>
-              <div className="bg-white/80 p-2 rounded-lg border border-emerald-200">
-                <span className="text-slate-500 block">Customer Surveys</span>
-                <span className="font-extrabold text-forest">{activeDataset.customer_survey_count} respondents</span>
-              </div>
-              <div className="bg-white/80 p-2 rounded-lg border border-emerald-200">
-                <span className="text-slate-500 block">Competitor Surveys</span>
-                <span className="font-extrabold text-forest">{activeDataset.competitor_survey_count} local cafes</span>
-              </div>
-              <div className="bg-white/80 p-2 rounded-lg border border-emerald-200">
-                <span className="text-slate-500 block">Menu Items</span>
-                <span className="font-extrabold text-forest">{activeDataset.menu_items_count} coffee SKUs</span>
-              </div>
-              <div className="bg-white/80 p-2 rounded-lg border border-emerald-200">
-                <span className="text-slate-500 block">Monthly Actuals</span>
-                <span className="font-extrabold text-forest">{activeDataset.monthly_actuals_count} months</span>
-              </div>
-              <div className="bg-white/80 p-2 rounded-lg border border-emerald-200">
-                <span className="text-slate-500 block">ML Engine</span>
-                <span className="font-extrabold text-forest truncate block" title={activeDataset.ml_model_name}>{activeDataset.ml_model_name}</span>
-              </div>
-            </div>
-          )}
-
-          {/* Upload Success Feedback */}
-          {surveySuccessMsg && (
-            <div className="rounded-xl bg-emerald-100/90 border border-emerald-400 p-3 text-xs text-emerald-900 flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-              <div>
-                <span className="font-bold">Dataset Activated: </span>
-                {surveySuccessMsg}
-              </div>
-            </div>
-          )}
-
-          {/* Upload Error Feedback */}
-          {surveyError && (
-            <div className="rounded-xl bg-rose-50 border border-rose-300 p-3 text-xs text-rose-900 flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-              <div>
-                <span className="font-bold">Upload Rejected &amp; Rolled Back: </span>
-                {surveyError}
-                <div className="text-[11px] text-rose-700 mt-1">
-                  Active dataset remains intact and verified ({activeDataset?.active_version_id || 'DS-BASELINE-001'}). Please fix errors and re-upload.
-                </div>
-              </div>
-            </div>
-          )}
         </div>
 
         {pov === 'new_business' ? (
@@ -427,7 +263,8 @@ export function MinimumInputForm({
                   </label>
                   <input
                     type="number"
-                    value={newForm.available_investment}
+                    value={newForm.available_investment ? newForm.available_investment : ''}
+                    placeholder="e.g., 1800000"
                     onChange={(e) => setNewForm({ ...newForm, available_investment: Number(e.target.value) })}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   />
@@ -440,7 +277,7 @@ export function MinimumInputForm({
                     type="text"
                     value={newForm.business_model}
                     onChange={(e) => setNewForm({ ...newForm, business_model: e.target.value })}
-                    placeholder="e.g., Retail Dine-in + Delivery, SaaS Subscription"
+                    placeholder="e.g., Dine-in Cafe + Delivery + Takeaway"
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   />
                 </div>
@@ -450,7 +287,8 @@ export function MinimumInputForm({
                   </label>
                   <input
                     type="number"
-                    value={newForm.expected_monthly_profit}
+                    value={newForm.expected_monthly_profit ? newForm.expected_monthly_profit : ''}
+                    placeholder="e.g., 135000"
                     onChange={(e) => setNewForm({ ...newForm, expected_monthly_profit: Number(e.target.value) })}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   />
@@ -666,7 +504,8 @@ export function MinimumInputForm({
                   </label>
                   <input
                     type="number"
-                    value={exForm.monthly_revenue}
+                    value={exForm.monthly_revenue ? exForm.monthly_revenue : ''}
+                    placeholder="e.g., 650000"
                     onChange={(e) => setExForm({ ...exForm, monthly_revenue: Number(e.target.value) })}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"
                   />
@@ -677,7 +516,8 @@ export function MinimumInputForm({
                   </label>
                   <input
                     type="number"
-                    value={exForm.monthly_expenses}
+                    value={exForm.monthly_expenses ? exForm.monthly_expenses : ''}
+                    placeholder="e.g., 490000"
                     onChange={(e) => setExForm({ ...exForm, monthly_expenses: Number(e.target.value) })}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"
                   />
@@ -700,6 +540,7 @@ export function MinimumInputForm({
                   type="text"
                   value={exForm.main_challenge}
                   onChange={(e) => setExForm({ ...exForm, main_challenge: e.target.value })}
+                  placeholder="e.g., Rising dairy/bean costs and low afternoon footfall"
                   className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"
                 />
               </div>
@@ -711,6 +552,7 @@ export function MinimumInputForm({
                   type="text"
                   value={exForm.desired_improvement}
                   onChange={(e) => setExForm({ ...exForm, desired_improvement: e.target.value })}
+                  placeholder="e.g., Increase net profit margin by 15% and grow takeaway orders"
                   className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"
                 />
               </div>
@@ -718,12 +560,12 @@ export function MinimumInputForm({
           </div>
         )}
 
-        {/* Map Radius + Excel/CSV Upload Row */}
-        <div className="grid sm:grid-cols-2 gap-4 pt-2">
-          <div className="rounded-xl border border-slate-200 p-3.5 bg-slate-50 flex items-center justify-between gap-3">
+        {/* Competitor Discovery Radius */}
+        <div className="pt-2">
+          <div className="rounded-xl border border-slate-200 p-4 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="text-xs font-bold text-slate-800">Competitor Discovery Radius</div>
-              <div className="text-[11px] text-slate-500">Searches direct, indirect &amp; related businesses</div>
+              <div className="text-[11px] text-slate-500">Searches direct cafes and coffee competitors within Tumakuru City Corporation</div>
             </div>
             <select
               value={activeRadius}
@@ -732,31 +574,11 @@ export function MinimumInputForm({
             >
               <option value={500}>500 metres</option>
               <option value={1000}>1 kilometre</option>
+              <option value={2500}>2.5 kilometres (Standard)</option>
               <option value={3000}>3 kilometres</option>
               <option value={5000}>5 kilometres</option>
-              <option value={10000}>10 kilometres</option>
-              <option value={15000}>15 kilometres</option>
             </select>
           </div>
-
-          <label className="rounded-xl border border-dashed border-slate-300 p-3.5 bg-slate-50 hover:bg-slate-100 cursor-pointer flex items-center gap-3 transition">
-            <FileSpreadsheet className="w-5 h-5 text-indigo-600 shrink-0" />
-            <div className="min-w-0">
-              <div className="text-xs font-bold text-slate-800">Optional Excel / CSV Upload</div>
-              <div className="text-[11px] text-slate-500 truncate">
-                {uploadStatus || 'Upload product catalog or historical sales/expense sheet (.csv, .xlsx)'}
-              </div>
-            </div>
-            <input
-              type="file"
-              accept=".csv,.xlsx"
-              className="hidden"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) handleFileUpload(f);
-              }}
-            />
-          </label>
         </div>
 
         {/* Dynamic Follow-Up Question Engine Drawer */}

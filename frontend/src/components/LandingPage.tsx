@@ -5,7 +5,6 @@ import {
   Building2,
   CheckCircle2,
   Compass,
-  FileSpreadsheet,
   Globe,
   Layers,
   LineChart,
@@ -18,7 +17,6 @@ import {
   Sparkles,
   TrendingUp,
 } from 'lucide-react';
-import { apiClient } from '../api/client';
 import type { BusinessPOV } from '../types/whatif';
 
 interface LandingPageProps {
@@ -40,7 +38,7 @@ const I18N_LANDING = {
     microOsm: 'Tumakuru City Boundary & OSM',
     microLevers: '12-Lever Coffee What-If Engine',
     dashSimPreview: 'Tumakuru Coffee Simulator',
-    dashLiveModel: 'Active Dataset: DS-BASELINE-001',
+    dashLiveModel: 'Active Model: Calibrated Local Intelligence',
     dashRev: 'Monthly Revenue',
     dashRevGrowth: '+14.2% Growth Baseline',
     dashMargin: 'Net Profit Margin',
@@ -61,9 +59,9 @@ const I18N_LANDING = {
     card4Title: 'Multilingual Coffee Advisor',
     card4Desc: 'Multilingual Gemini copilot delivering grounded advisory in Kannada, English, and Hindi.',
     workHeading: 'How WHATIF Evaluates Your Coffee Shop',
-    workSubtext: 'Five transparent steps from field survey inputs to verified strategic clarity in Tumakuru.',
-    step1Title: 'Survey & Idea Input',
-    step1Desc: 'Upload field survey Excel workbook or enter initial Tumakuru cafe parameters.',
+    workSubtext: 'Five transparent steps from idea inputs to verified strategic clarity in Tumakuru.',
+    step1Title: 'Idea & Parameters Input',
+    step1Desc: 'Enter initial Tumakuru cafe parameters, investment target and proposed location.',
     step2Title: 'Tumakuru City Boundary & Competitors',
     step2Desc: 'Validates Tumakuru corporation boundary (Wards 1–35) and pinpoints rival cafes.',
     step3Title: 'Scenario Simulation',
@@ -77,7 +75,7 @@ const I18N_LANDING = {
     pov1Badge: 'Focused Feasibility · Tumakuru City',
     pov1Title: 'Start Your Coffee Shop Business',
     pov1Desc: 'Evaluate your coffee shop idea, understand customer demand, analyse nearby coffee shops, estimate investment and predict business performance before investing.',
-    pov1B1: 'Field survey Excel template with customer preferences & menu economics',
+    pov1B1: 'Validated customer preference metrics and granular cup economics',
     pov1B2: 'Strict Tumakuru City Corporation boundary enforcement (PINs 572101–572107)',
     pov1B3: 'Automated ML demand forecasting with statistical 95% confidence intervals',
     pov1BtnPrimary: 'Start Coffee Shop Evaluation',
@@ -86,7 +84,7 @@ const I18N_LANDING = {
     pov2Title: 'Analyse Operating Coffee Shop',
     pov2Desc: 'Diagnostic for existing Tumakuru cafes. Upload historical monthly actuals, diagnose dairy/bean cost leaks, and simulate footfall swings.',
     pov2B1: 'Monthly actuals P&L and unit margin diagnosis',
-    pov2B2: 'Excel survey upload for instant dataset retraining',
+    pov2B2: 'Granular cost simulation, rent sensitivity and demand forecasting',
     pov2B3: 'Simulate milk/bean price spikes, rent hikes & delivery commissions',
     pov2BtnPrimary: 'Analyse Operating Cafe',
     pov2BtnDemo: 'Try Existing Cafe Demo',
@@ -113,7 +111,7 @@ const I18N_LANDING = {
     microOsm: 'ತುಮಕೂರು ನಗರ ಗಡಿ ಮತ್ತು OSM',
     microLevers: '12-ನಿಯಂತ್ರಣ ಕಾಫಿ ವಾಟ್-ಇಫ್ ಎಂಜಿನ್',
     dashSimPreview: 'ತುಮಕೂರು ಕಾಫಿ ಸಿಮ್ಯುಲೇಶನ್',
-    dashLiveModel: 'ಲೈವ್ ಡೇಟಾಸೆಟ್: DS-BASELINE-001',
+    dashLiveModel: 'ದೃಢೀಕೃತ ಸ್ಥಳೀಯ ಇಂಟೆಲಿಜೆನ್ಸ್ ಮಾದರಿ',
     dashRev: 'ಮಾಸಿಕ ಆದಾಯ',
     dashRevGrowth: '+14.2% ಬೆಳವಣಿಗೆಯ ಅಂದಾಜು',
     dashMargin: 'ನಿವ್ವಳ ಲಾಭದ ಮಾರ್ಜಿನ್',
@@ -135,8 +133,8 @@ const I18N_LANDING = {
     card4Desc: 'ಕನ್ನಡ, ಹಿಂದಿ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಸೂಕ್ತ ಕಾಫಿ ವ್ಯವಹಾರ ಮಾರ್ಗದರ್ಶನ ನೀಡುವ ಜೆಮಿನಿ AI.',
     workHeading: 'WHATIF ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ',
     workSubtext: 'ಫೀಲ್ಡ್ ಸಮೀಕ್ಷೆಯಿಂದ ತುಮಕೂರಿನಲ್ಲಿ ಕಾರ್ಯತಂತ್ರದ ಸ್ಪಷ್ಟತೆಯವರೆಗಿನ 5 ಹಂತಗಳು.',
-    step1Title: 'ಸಮೀಕ್ಷೆ ಮತ್ತು ಕಲ್ಪನೆ ಇನ್‌ಪುಟ್',
-    step1Desc: 'ಎಕ್ಸೆಲ್ ಸಮೀಕ್ಷೆ ವರ್ಕ್‌ಬುಕ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಆರಂಭಿಕ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.',
+    step1Title: 'ಕಲ್ಪನೆ ಮತ್ತು ವಿವರಗಳ ಇನ್‌ಪುಟ್',
+    step1Desc: 'ಆರಂಭಿಕ ತುಮಕೂರು ಕೆಫೆ ವಿವರಗಳು, ಹೂಡಿಕೆ ಮತ್ತು ಸ್ಥಳವನ್ನು ನಮೂದಿಸಿ.',
     step2Title: 'ತುಮಕೂರು ನಗರ ಗಡಿ ಪರಿಶೀಲನೆ',
     step2Desc: 'ತುಮಕೂರು ನಗರ ಪಾಲಿಕೆ ಗಡಿ (ವಾರ್ಡ್ 1-35) ಖಚಿತಪಡಿಸಿ ಸ್ಪರ್ಧಿಗಳನ್ನು ಗುರುತಿಸಿ.',
     step3Title: 'ಸನ್ನಿವೇಶ ಸಿಮ್ಯುಲೇಶನ್',
@@ -150,7 +148,7 @@ const I18N_LANDING = {
     pov1Badge: 'ವಿಶೇಷ ಕಾರ್ಯಸಾಧ್ಯತೆ · ತುಮಕೂರು ನಗರ',
     pov1Title: 'ನಿಮ್ಮ ಕಾಫಿ ಶಾಪ್ ವ್ಯವಹಾರವನ್ನು ಪ್ರಾರಂಭಿಸಿ',
     pov1Desc: 'ಹೂಡಿಕೆ ಮಾಡುವ ಮುನ್ನ ನಿಮ್ಮ ಕಾಫಿ ಶಾಪ್ ಕಲ್ಪನೆಯನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ, ಗ್ರಾಹಕರ ಬೇಡಿಕೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ, ಹತ್ತಿರದ ಕಾಫಿ ಶಾಪ್‌ಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಿ, ಹೂಡಿಕೆಯನ್ನು ಅಂದಾಜು ಮಾಡಿ ಮತ್ತು ವ್ಯವಹಾರದ ಕಾರ್ಯಕ್ಷಮತೆಯನ್ನು ಊಹಿಸಿ.',
-    pov1B1: 'ಗ್ರಾಹಕರ ಆದ್ಯತೆಗಳು ಮತ್ತು ಮೆನು ಎಕನಾಮಿಕ್ಸ್ ಹೊಂದಿರುವ ಎಕ್ಸೆಲ್ ಟೆಂಪ್ಲೇಟ್',
+    pov1B1: 'ದೃಢೀಕೃತ ಗ್ರಾಹಕರ ಆದ್ಯತೆಗಳು ಮತ್ತು ಕಾಫಿ ಕಪ್ ಯುನಿಟ್ ಎಕನಾಮಿಕ್ಸ್',
     pov1B2: 'ತುಮಕೂರು ನಗರ ಪಾಲಿಕೆ ಗಡಿ ಪರಿಶೀಲನೆ (ಪಿನ್ 572101-572107)',
     pov1B3: '95% ವಿಶ್ವಾಸಾರ್ಹತೆಯೊಂದಿಗೆ ಸ್ವಯಂಚಾಲಿತ ML ಬೇಡಿಕೆ ಮುನ್ಸೂಚನೆ',
     pov1BtnPrimary: 'ಕಾಫಿ ಶಾಪ್ ಮೌಲ್ಯಮಾಪನ ಪ್ರಾರಂಭಿಸಿ',
@@ -159,7 +157,7 @@ const I18N_LANDING = {
     pov2Title: 'ಚಾಲ್ತಿ ಕಾಫಿ ಶಾಪ್ ವಿಶ್ಲೇಷಿಸಿ',
     pov2Desc: 'ಹಾಲು ಮತ್ತು ಬೀಜಗಳ ವೆಚ್ಚದ ಸೋರಿಕೆ ಪತ್ತೆಹಚ್ಚಿ, ಮಾಸಿಕ ಲೆಕ್ಕಪತ್ರ ವಿಶ್ಲೇಷಿಸಿ.',
     pov2B1: 'ಮಾಸಿಕ ಆದಾಯ ಮತ್ತು ಯುನಿಟ್ ಮಾರ್ಜಿನ್ ತಪಾಸಣೆ',
-    pov2B2: 'ತ್ವರಿತ ಎಕ್ಸೆಲ್ ಸಮೀಕ್ಷೆ ಅಪ್‌ಲೋಡ್ ಮತ್ತು ML ರಿಟ್ರೇನಿಂಗ್',
+    pov2B2: 'ವೆಚ್ಚ ಸಿಮ್ಯುಲೇಶನ್, ಬಾಡಿಗೆ ಮತ್ತು ಬೇಡಿಕೆ ಮುನ್ಸೂಚನೆ',
     pov2B3: 'ಬೆಲೆ ಏರಿಕೆ ಮತ್ತು ಡೆಲಿವರಿ ಕಮಿಷನ್ ಸಿಮ್ಯುಲೇಶನ್',
     pov2BtnPrimary: 'ಚಾಲ್ತಿ ಕೆಫೆ ವಿಶ್ಲೇಷಿಸಿ',
     pov2BtnDemo: 'ಕಾಫಿ ಶಾಪ್ ಡೆಮೊ ಪ್ರಯತ್ನಿಸಿ',
@@ -186,7 +184,7 @@ const I18N_LANDING = {
     microOsm: 'तुमकुरु सिटी बाउंड्री व OSM',
     microLevers: '12-लीवर कॉफ़ी वॉट-इफ़ इंजन',
     dashSimPreview: 'तुमकुरु कॉफ़ी सिम्युलेटर',
-    dashLiveModel: 'सक्रिय डेटासेट: DS-BASELINE-001',
+    dashLiveModel: 'प्रमाणित स्थानीय इंटेलिजेंस मॉडल',
     dashRev: 'मासिक राजस्व',
     dashRevGrowth: '+14.2% विकास आधार रेखा',
     dashMargin: 'शुद्ध लाभ मार्जिन',
@@ -208,8 +206,8 @@ const I18N_LANDING = {
     card4Desc: 'कन्नड़, हिंदी और अंग्रेजी में तुमकुरु के लिए विशेष मार्गदर्शन देने वाला जेमिनी AI।',
     workHeading: 'WHATIF आपके कॉफ़ी बिज़नेस का मूल्यांकन कैसे करता है',
     workSubtext: 'फ़ील्ड सर्वे से लेकर तुमकुरु में रणनीतिक स्पष्टता तक के 5 पारदर्शी चरण।',
-    step1Title: 'सर्वेक्षण व आइडिया इनपुट',
-    step1Desc: 'एक्सेल सर्वे वर्कबुक अपलोड करें या प्रारंभिक विवरण दर्ज करें।',
+    step1Title: 'आइडिया व इनपुट विवरण',
+    step1Desc: 'प्रारंभिक तुमकुरु कैफ़े विवरण, निवेश लक्ष्य और प्रस्तावित स्थान दर्ज करें।',
     step2Title: 'तुमकुरु नगर निगम सीमा सत्यापन',
     step2Desc: 'वार्ड 1-35 सीमा की पुष्टि करें और निकटतम प्रतिस्पर्धियों को पहचानें।',
     step3Title: 'परिदृश्य सिमुलेशन',
@@ -223,7 +221,7 @@ const I18N_LANDING = {
     pov1Badge: 'विशेष व्यवहार्यता · तुमकुरु सिटी',
     pov1Title: 'Start Your Coffee Shop Business',
     pov1Desc: 'Evaluate your coffee shop idea, understand customer demand, analyse nearby coffee shops, estimate investment and predict business performance before investing.',
-    pov1B1: 'ग्राहक प्राथमिकताओं व मेनू इकोनॉमिक्स वाला एक्सेल टेम्पलेट',
+    pov1B1: 'ग्राहक प्राथमिकताओं व मेनू कप इकोनॉमिक्स मॉडल',
     pov1B2: 'तुमकुरु नगर निगम सीमा सत्यापन (पिन 572101-572107)',
     pov1B3: '95% सांख्यिकीय विश्वास अंतराल के साथ ML मांग भविष्यवाणी',
     pov1BtnPrimary: 'कॉफ़ी शॉप मूल्यांकन शुरू करें',
@@ -232,7 +230,7 @@ const I18N_LANDING = {
     pov2Title: 'मौजूदा कॉफ़ी शॉप का विश्लेषण करें',
     pov2Desc: 'दूध व बीन्स की लागत लीकेज रोकें, मासिक लाभ-हानि का विश्लेषण करें।',
     pov2B1: 'मासिक राजस्व और यूनिट मार्जिन विश्लेषण',
-    pov2B2: 'त्वरित एक्सेल सर्वे अपलोड और ML री-ट्रेनिंग',
+    pov2B2: 'लागत सिमुलेशन, किराया संवेदनशीलता व मांग भविष्यवाणी',
     pov2B3: 'मूल्य परिवर्तन व डिलीवरी कमीशन का सिमुलेशन',
     pov2BtnPrimary: 'मौजूदा कैफ़े का विश्लेषण करें',
     pov2BtnDemo: 'कॉफ़ी शॉप डेमो आज़माएं',
@@ -556,16 +554,6 @@ export function LandingPage({
                 {loading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 {t.pov1BtnDemo}
               </button>
-            </div>
-            <div className="flex items-center justify-center pt-1">
-              <a
-                href={apiClient.getSurveyTemplateDownloadUrl()}
-                download="WHATIF_Tumakuru_CoffeeShop_Field_Survey_Template.xlsx"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-forest hover:text-forest-deep underline"
-              >
-                <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
-                Download Coffee Field Survey Template (.xlsx)
-              </a>
             </div>
           </div>
 

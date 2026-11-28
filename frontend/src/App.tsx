@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { apiClient } from './api/client';
+import { AdminPanel } from './components/AdminPanel';
 import { LandingPage } from './components/LandingPage';
 import { LayoutHeader, type ActiveView } from './components/LayoutHeader';
 import { LogoRevealIntro } from './components/LogoRevealIntro';
@@ -19,8 +20,39 @@ import type {
 
 const INITIAL_NEW: NewBusinessInput = {
   pov: 'new_business',
+  business_idea: '',
+  business_domain: 'Food & Beverage / Coffee Shop & Cafe (Tumakuru)',
+  venture_type: 'local_business',
+  offering_type: 'product',
+  primary_product_or_service: '',
+  target_audience: '',
+  operating_channel: 'offline_physical',
+  planned_team_size: null,
+  target_monthly_rent: null,
+  launch_timeline: 'within_3_months',
+  location: {
+    country: 'India',
+    state: 'Karnataka',
+    city: 'Tumakuru',
+    locality: '',
+    address: '',
+    pin_code: '',
+    lat: 13.3392,
+    lng: 77.1015,
+  },
+  available_investment: 0,
+  business_model: '',
+  expected_monthly_profit: 0,
+  products: [],
+  follow_up_answers: {},
+  uploaded_rows: [],
+  radius_m: 2500,
+};
+
+const DEMO_NEW: NewBusinessInput = {
+  pov: 'new_business',
   business_idea: 'Coffee Shop / Specialty Cafe',
-  business_domain: 'Food & Beverage / Coffee Shop',
+  business_domain: 'Food & Beverage / Coffee Shop & Cafe (Tumakuru)',
   venture_type: 'local_business',
   offering_type: 'both',
   primary_product_or_service: 'Traditional South Indian Filter Coffee, Cold Brews & Espresso Bar',
@@ -84,21 +116,44 @@ const INITIAL_NEW: NewBusinessInput = {
 
 const INITIAL_EXISTING: ExistingBusinessInput = {
   pov: 'existing_business',
-  business_type: 'Supermarket',
+  business_type: '',
   location: {
     country: 'India',
     state: 'Karnataka',
-    city: 'Bengaluru',
-    locality: 'Indiranagar',
-    address: '100 Feet Road',
-    pin_code: '560038',
-    lat: 12.9784,
-    lng: 77.6408,
+    city: 'Tumakuru',
+    locality: '',
+    address: '',
+    pin_code: '572101',
+    lat: 13.3392,
+    lng: 77.1015,
   },
-  monthly_revenue: 1650000,
-  monthly_expenses: 1320000,
-  main_challenge: 'Margin pressure from quick-commerce and rising lease cost',
-  desired_improvement: 'Increase monthly net profit by 12% and optimize slow-moving SKUs',
+  monthly_revenue: 0,
+  monthly_expenses: 0,
+  main_challenge: '',
+  desired_improvement: '',
+  products: [],
+  follow_up_answers: {},
+  uploaded_rows: [],
+  radius_m: 3000,
+};
+
+const DEMO_EXISTING: ExistingBusinessInput = {
+  pov: 'existing_business',
+  business_type: 'Specialty Coffee Shop & Cafe',
+  location: {
+    country: 'India',
+    state: 'Karnataka',
+    city: 'Tumakuru',
+    locality: 'MG Road / Town Hall Circle',
+    address: 'Near Tumakuru City Town Hall',
+    pin_code: '572101',
+    lat: 13.3422,
+    lng: 77.1042,
+  },
+  monthly_revenue: 650000,
+  monthly_expenses: 490000,
+  main_challenge: 'Dairy and coffee bean cost inflation with peak evening seating bottlenecks',
+  desired_improvement: 'Increase monthly net profit margin by 15% and expand afternoon takeaway orders',
   products: [],
   follow_up_answers: {},
   uploaded_rows: [],
@@ -199,17 +254,22 @@ export default function App() {
             onSelectPOV={(selected) => {
               setErrorMsg('');
               setPov(selected);
+              if (selected === 'new_business') {
+                setLastNewPayload(INITIAL_NEW);
+              } else {
+                setLastExPayload(INITIAL_EXISTING);
+              }
               setView('inputs');
             }}
             onQuickDemo={async (selected) => {
               setErrorMsg('');
               setPov(selected);
               if (selected === 'new_business') {
-                setLastNewPayload(INITIAL_NEW);
-                await runAnalysis({ activePov: 'new_business', newPayload: INITIAL_NEW });
+                setLastNewPayload(DEMO_NEW);
+                await runAnalysis({ activePov: 'new_business', newPayload: DEMO_NEW });
               } else {
-                setLastExPayload(INITIAL_EXISTING);
-                await runAnalysis({ activePov: 'existing_business', exPayload: INITIAL_EXISTING });
+                setLastExPayload(DEMO_EXISTING);
+                await runAnalysis({ activePov: 'existing_business', exPayload: DEMO_EXISTING });
               }
             }}
           />
@@ -275,6 +335,15 @@ export default function App() {
         )}
 
         {view === 'risk' && results && <RiskAssessmentPanel risk={results.risk_assessment} />}
+
+        {view === 'admin' && (
+          <AdminPanel
+            onBack={() => {
+              setErrorMsg('');
+              setView('landing');
+            }}
+          />
+        )}
       </main>
 
       {/* 4. Multilingual Floating AI Chatbot (Kannada, English, Hindi) */}
