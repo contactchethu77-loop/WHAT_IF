@@ -531,3 +531,71 @@ export interface FullAnalysisResponse {
   tumakuru_boundary_verified?: boolean;
   city_corporation_notice?: string;
 }
+
+export interface SupermarketProductMetric {
+  product_name: string;
+  purchase_price: number;
+  selling_price: number;
+  quantity_sold: number;
+  profit_per_unit: number;
+  total_product_profit: number;
+  profit_margin_pct: number;
+  total_revenue: number;
+  total_cost: number;
+  sales_rank?: number;
+  sales_share_pct?: number;
+  movement_status?: 'Fast-Moving' | 'Moderate-Moving' | 'Slow-Moving';
+}
+
+export interface SupermarketRecommendation {
+  category: string;
+  icon: string;
+  title: string;
+  recommendation: string;
+}
+
+export interface SupermarketAnalysisResponse {
+  success: boolean;
+  filename: string;
+  error?: string;
+  summary: {
+    total_products: number;
+    total_units_sold: number;
+    total_revenue: number;
+    total_cost: number;
+    total_profit: number;
+    overall_profit_margin_pct: number;
+    average_profit_per_product: number;
+    fast_moving_count: number;
+    slow_moving_count: number;
+    has_dates: boolean;
+    min_date: string | null;
+    max_date: string | null;
+    filtered_start_date: string | null;
+    filtered_end_date: string | null;
+  };
+  factor_1_profitability: {
+    highest_profit_product: SupermarketProductMetric | null;
+    lowest_profit_product: SupermarketProductMetric | null;
+    product_profit_table: SupermarketProductMetric[];
+    chart_data: {
+      product_name: string;
+      total_profit: number;
+      profit_per_unit: number;
+      margin_pct: number;
+    }[];
+  };
+  factor_2_sales_performance: {
+    best_selling_product: SupermarketProductMetric | null;
+    worst_selling_product: SupermarketProductMetric | null;
+    product_ranking_table: SupermarketProductMetric[];
+    chart_data: {
+      product_name: string;
+      quantity_sold: number;
+      sales_share_pct: number;
+      movement_status: string;
+    }[];
+  };
+  recommendations: SupermarketRecommendation[];
+}
+

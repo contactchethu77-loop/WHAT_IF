@@ -2,7 +2,7 @@ import React from 'react';
 import { Compass, Database, Globe, LayoutDashboard, MapPin, ShieldAlert, SlidersHorizontal, Sparkles } from 'lucide-react';
 import type { BusinessPOV } from '../types/whatif';
 
-export type ActiveView = 'landing' | 'inputs' | 'dashboard' | 'map' | 'whatif' | 'risk' | 'ml' | 'admin';
+export type ActiveView = 'landing' | 'inputs' | 'dashboard' | 'map' | 'whatif' | 'risk' | 'ml' | 'admin' | 'supermarket';
 
 interface LayoutHeaderProps {
   activeView: ActiveView;
@@ -29,7 +29,7 @@ const HEADER_I18N = {
     whatif: 'What-If Simulator',
     risk: 'Risk Engine',
     pov1: 'POV 1 · Startup',
-    pov2: 'POV 2 · Existing',
+    pov2: 'POV 2 · Supermarket',
   },
   kn: {
     home: 'ಮುಖಪುಟ',
@@ -45,7 +45,7 @@ const HEADER_I18N = {
     whatif: 'What-If ಸಿಮ್ಯುಲೇಟರ್',
     risk: 'ಅಪಾಯ ಎಂಜಿನ್',
     pov1: 'POV 1 · ಹೊಸ ವ್ಯಾಪಾರ',
-    pov2: 'POV 2 · ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ವ್ಯಾಪಾರ',
+    pov2: 'POV 2 · ಸೂಪರ್ಮಾರ್ಕೆಟ್',
   },
   hi: {
     home: 'होम',
@@ -61,7 +61,7 @@ const HEADER_I18N = {
     whatif: 'What-If सिमुलेटर',
     risk: 'जोखिम इंजन',
     pov1: 'POV 1 · स्टार्टअप',
-    pov2: 'POV 2 · मौजूदा बिजनेस',
+    pov2: 'POV 2 · सुपरमार्केट',
   },
 };
 

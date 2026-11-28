@@ -6,6 +6,7 @@ from app.routers.analysis import router as analysis_router
 from app.routers.chat import router as chat_router
 from app.routers.coffee_survey import router as coffee_survey_router
 from app.routers.location import router as location_router
+from app.routers.supermarket import router as supermarket_router
 
 settings = get_settings()
 
@@ -32,6 +33,7 @@ app.include_router(analysis_router)
 app.include_router(chat_router)
 app.include_router(location_router)
 app.include_router(coffee_survey_router)
+app.include_router(supermarket_router)
 
 
 @app.get("/")

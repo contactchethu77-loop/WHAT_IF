@@ -9,12 +9,14 @@ import { MinimumInputForm } from './components/MinimumInputForm';
 import { MultilingualChatbot } from './components/MultilingualChatbot';
 import { ResultsDashboard } from './components/ResultsDashboard';
 import { RiskAssessmentPanel } from './components/RiskAssessmentPanel';
+import { SupermarketDashboard } from './components/SupermarketDashboard';
 import { WhatIfSimulatorPanel } from './components/WhatIfSimulatorPanel';
 import type {
   BusinessPOV,
   ExistingBusinessInput,
   FullAnalysisResponse,
   NewBusinessInput,
+  SupermarketAnalysisResponse,
   WhatIfLevers,
 } from './types/whatif';
 
@@ -209,6 +211,7 @@ export default function App() {
   const [lastExPayload, setLastExPayload] = useState<ExistingBusinessInput>(INITIAL_EXISTING);
   const [levers, setLevers] = useState<WhatIfLevers>(INITIAL_LEVERS);
   const [results, setResults] = useState<FullAnalysisResponse | null>(null);
+  const [supermarketData, setSupermarketData] = useState<SupermarketAnalysisResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string>('');
 
@@ -274,15 +277,24 @@ export default function App() {
           <LandingPage
             loading={loading}
             currentLanguage={language}
-            onSelectPOV={(selected) => {
+            onSelectPOV={async (selected) => {
               setErrorMsg('');
               setPov(selected);
               if (selected === 'new_business') {
                 setLastNewPayload(INITIAL_NEW);
+                setView('inputs');
               } else {
-                setLastExPayload(INITIAL_EXISTING);
+                setLoading(true);
+                try {
+                  const demo = await apiClient.getSupermarketDemo();
+                  setSupermarketData(demo);
+                  setView('supermarket');
+                } catch (e) {
+                  setErrorMsg(e instanceof Error ? e.message : 'Failed to connect to supermarket analysis backend');
+                } finally {
+                  setLoading(false);
+                }
               }
-              setView('inputs');
             }}
             onQuickDemo={async (selected) => {
               setErrorMsg('');
@@ -291,8 +303,16 @@ export default function App() {
                 setLastNewPayload(DEMO_NEW);
                 await runAnalysis({ activePov: 'new_business', newPayload: DEMO_NEW });
               } else {
-                setLastExPayload(DEMO_EXISTING);
-                await runAnalysis({ activePov: 'existing_business', exPayload: DEMO_EXISTING });
+                setLoading(true);
+                try {
+                  const demo = await apiClient.getSupermarketDemo();
+                  setSupermarketData(demo);
+                  setView('supermarket');
+                } catch (e) {
+                  setErrorMsg(e instanceof Error ? e.message : 'Failed to connect to supermarket demo backend');
+                } finally {
+                  setLoading(false);
+                }
               }
             }}
           />
@@ -358,6 +378,17 @@ export default function App() {
         )}
 
         {view === 'risk' && results && <RiskAssessmentPanel risk={results.risk_assessment} />}
+
+        {view === 'supermarket' && supermarketData && (
+          <SupermarketDashboard
+            data={supermarketData}
+            onDataUpdate={setSupermarketData}
+            onBack={() => {
+              setErrorMsg('');
+              setView('landing');
+            }}
+          />
+        )}
 
         {view === 'admin' && (
           <AdminPanel

@@ -13,14 +13,18 @@ import type {
   MarketAnalysisResponse,
   NearbyBusinessesResponse,
   NewBusinessInput,
+  SupermarketAnalysisResponse,
   ValidationFollowUpResponse,
   WhatIfLevers,
 } from '../types/whatif';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8010';
-const FALLBACK_BASE = API_BASE.includes('127.0.0.1')
+const isBrowser = typeof window !== 'undefined';
+const isLocalhost = isBrowser && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '') || (isLocalhost ? 'http://127.0.0.1:8010' : '');
+const FALLBACK_BASE = API_BASE && API_BASE.includes('127.0.0.1')
   ? API_BASE.replace('127.0.0.1', 'localhost')
-  : API_BASE.includes('localhost')
+  : API_BASE && API_BASE.includes('localhost')
   ? API_BASE.replace('localhost', '127.0.0.1')
   : null;
 
@@ -102,6 +106,41 @@ export const apiClient = {
 
   getSurveyTemplateDownloadUrl(): string {
     return `${API_BASE}/api/coffee/template`;
+  },
+
+  getSupermarketTemplateDownloadUrl(): string {
+    return `${API_BASE}/api/supermarket/template`;
+  },
+
+  async getSupermarketDemo(startDate?: string, endDate?: string): Promise<SupermarketAnalysisResponse> {
+    const params = new URLSearchParams();
+    if (startDate) params.append('start_date', startDate);
+    if (endDate) params.append('end_date', endDate);
+    const qs = params.toString() ? `?${params.toString()}` : '';
+    const res = await fetchWithLocalFallback(`/api/supermarket/demo${qs}`);
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(formatApiError('/api/supermarket/demo', res.status, err));
+    }
+    return res.json();
+  },
+
+  async uploadSupermarketDataset(file: File, startDate?: string, endDate?: string): Promise<SupermarketAnalysisResponse> {
+    const fd = new FormData();
+    fd.append('file', file);
+    const params = new URLSearchParams();
+    if (startDate) params.append('start_date', startDate);
+    if (endDate) params.append('end_date', endDate);
+    const qs = params.toString() ? `?${params.toString()}` : '';
+    const res = await fetchWithLocalFallback(`/api/supermarket/upload${qs}`, {
+      method: 'POST',
+      body: fd,
+    });
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(formatApiError('/api/supermarket/upload', res.status, err));
+    }
+    return res.json();
   },
 
   async getActiveDatasetInfo(): Promise<{
