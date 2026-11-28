@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-forest: #173F35;
+  --color-forest-deep: #102F28;
+  --color-forest-light: #235A4D;
+  --color-sand: #E8DDC7;
+  --color-sand-light: #F5F0E6;
+  --color-sand-warm: #FCFAF5;
+  --color-sand-dark: #D8CCA8;
+  --color-ink: #202923;
+  --color-ink-muted: #777C74;
+  --color-border: #DDD8CC;
+  --color-accent-green: #78947B;
+}
+
+body {
+  background-color: #FCFAF5;
+  color: #202923;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Fail-safe Brand Utility Classes */
+@layer utilities {
+  .bg-forest {
+    background-color: #173F35 !important;
+  }
+  .bg-forest-deep {
+    background-color: #102F28 !important;
+  }
+  .bg-forest-light {
+    background-color: #235A4D !important;
+  }
+  .bg-sand {
+    background-color: #E8DDC7 !important;
+  }
+  .bg-sand-light {
+    background-color: #F5F0E6 !important;
+  }
+  .bg-sand-warm {
+    background-color: #FCFAF5 !important;
+  }
+  .bg-sand-dark {
+    background-color: #D8CCA8 !important;
+  }
+  .text-forest {
+    color: #173F35 !important;
+  }
+  .text-forest-deep {
+    color: #102F28 !important;
+  }
+  .text-sand {
+    color: #E8DDC7 !important;
+  }
+  .text-sand-warm {
+    color: #FCFAF5 !important;
+  }
+  .text-sand-dark {
+    color: #D8CCA8 !important;
+  }
+  .text-ink {
+    color: #202923 !important;
+  }
+  .text-ink-muted {
+    color: #777C74 !important;
+  }
+  .border-forest-border {
+    border-color: #1A4A3F !important;
+  }
+  .border-sand-border {
+    border-color: #DDD8CC !important;
+  }
+  .bg-accent-green {
+    background-color: #78947B !important;
+  }
+  .text-accent-green {
+    color: #78947B !important;
+  }
+  .text-accent-soft {
+    color: #9EB5A1 !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F0E6;
+}
+::-webkit-scrollbar-thumb {
+  background: #C7BA9F;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #173F35;
+}
+
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  z-index: 10;
+  border-radius: 0.75rem;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,897 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3440" height="2630" viewBox="0 0 3440 2630" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-B45309" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#B45309" /></marker>
+    <marker id="arrow-2563EB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB" /></marker>
+    <marker id="arrow-16A34A" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16A34A" /></marker>
+    <marker id="arrow-4F46E5" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5" /></marker>
+    <marker id="arrow-0D9488" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488" /></marker>
+    <marker id="arrow-4338CA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4338CA" /></marker>
+    <marker id="arrow-0891B2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0891B2" /></marker>
+    <marker id="arrow-7C3AED" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED" /></marker>
+    <marker id="arrow-334155" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155" /></marker>
+    <marker id="arrow-DC2626" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626" /></marker>
+    <marker id="arrow-9333EA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9333EA" /></marker>
+    <marker id="arrow-EA580C" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#EA580C" /></marker>
+  </defs>
+  <g id="layer-background"><rect x="0" y="0" width="3440" height="2630" fill="#F8FAFC" /></g>
+  <g id="layer-section-labels">
+    <text x="48" y="22" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="#475569">SECTION 1 · SYSTEM IDENTITY, TECH STACK, USER ENTRY &amp; DATA PROVENANCE POLICY</text>
+    <text x="48" y="278" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="#475569">SECTION 2 · MINIMUM INPUT COLLECTION, INTERACTIVE LOCATION PICKER, VALIDATION &amp; DYNAMIC CATEGORY MAPPING</text>
+    <text x="48" y="578" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="#475569">SECTION 3 · BUSINESS-SPECIFIC ANALYSIS ENGINES (POV 1 &amp; POV 2 MODULES INTEGRATED WITH GEOSPATIAL DISCOVERY)</text>
+    <text x="48" y="1080" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="#475569">SECTION 4A · AI-POWERED MAP-BASED BUSINESS DISCOVERY, COMPETITOR EXTRACTION, DENSITY &amp; OPPORTUNITY LAYER (SHARED BY BOTH POVs)</text>
+    <text x="48" y="1416" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="#475569">SECTION 4B · SHARED INTELLIGENCE LAYER, EXTERNAL DATA PROVIDERS, FINANCIAL CALCULATION ENGINE &amp; WHATIF SIMULATION</text>
+    <text x="48" y="1848" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="#475569">SECTION 5 · HIGHLIGHTED CORE — CENTRALIZED BUSINESS RISK ASSESSMENT ENGINE (WITH MAP &amp; COMPETITION RISK FEED)</text>
+    <text x="48" y="2198" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="#475569">SECTION 6 · DATABASE PERSISTENCE, GEMINI AI ADVISOR, FINAL DECISION ENGINE, MAP DASHBOARD &amp; PDF REPORT</text>
+  </g>
+  <g id="layer-containers">
+    <g id="band1_brand">
+      <rect x="48" y="36" width="1080" height="208" rx="12" ry="12" fill="#0F172A" stroke="#1E293B" stroke-width="2" filter="url(#cardShadow)" />
+    </g>
+    <g id="band1_entry">
+      <rect x="1154" y="36" width="1170" height="208" rx="12" ry="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 1166 36 H 2312 Q 2324 36 2324 48 V 70 H 1154 V 48 Q 1154 36 1166 36 Z" fill="#1D4ED8" />
+      <text x="1170" y="57.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">TOP-LEVEL USER ENTRY &amp; BUSINESS PERSPECTIVE ROUTER</text>
+    </g>
+    <g id="band1_prov">
+      <rect x="2350" y="36" width="1042" height="208" rx="12" ry="12" fill="#F1F5F9" stroke="#475569" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 2362 36 H 3380 Q 3392 36 3392 48 V 70 H 2350 V 48 Q 2350 36 2362 36 Z" fill="#334155" />
+      <text x="2366" y="57.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">5-TIER DATA PROVENANCE &amp; STRICT ANTI-FABRICATION GUARDRAIL</text>
+    </g>
+    <g id="band2_pov1_in">
+      <rect x="48" y="292" width="1012" height="254" rx="12" ry="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 60 292 H 1048 Q 1060 292 1060 304 V 326 H 48 V 304 Q 48 292 60 292 Z" fill="#15803D" />
+      <text x="64" y="313.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">[1] POV 1: MINIMUM INPUT COLLECTION + PROPOSED LOCATION PICKER (6 QUESTIONS)</text>
+    </g>
+    <g id="band2_followup">
+      <rect x="1088" y="292" width="1264" height="254" rx="12" ry="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 1100 292 H 2340 Q 2352 292 2352 304 V 326 H 1088 V 304 Q 1088 292 1100 292 Z" fill="#4338CA" />
+      <text x="1104" y="313.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">[3] VALIDATION  ↔  [2] DYNAMIC FOLLOW-UP ENGINE  ↔  CATEGORY MAPPING ENGINE</text>
+    </g>
+    <g id="band2_pov2_in">
+      <rect x="2380" y="292" width="1012" height="254" rx="12" ry="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 2392 292 H 3380 Q 3392 292 3392 304 V 326 H 2380 V 304 Q 2380 292 2392 292 Z" fill="#1D4ED8" />
+      <text x="2396" y="313.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">[1] POV 2: MINIMUM INPUT COLLECTION + OPERATING LOCATION PICKER (6 QUESTIONS)</text>
+    </g>
+    <g id="band3_pov1_eng">
+      <rect x="48" y="592" width="1640" height="444" rx="12" ry="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.2" filter="url(#cardShadow)" />
+      <path d="M 60 592 H 1676 Q 1688 592 1688 604 V 628 H 48 V 604 Q 48 592 60 592 Z" fill="#15803D" />
+      <text x="64" y="614.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">POV 1: NEW BUSINESS ANALYSIS ENGINE (9 AUTOMATED MODULES + MAP SUITABILITY &amp; OPPORTUNITY)</text>
+    </g>
+    <g id="band3_pov2_eng">
+      <rect x="1752" y="592" width="1640" height="444" rx="12" ry="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2" filter="url(#cardShadow)" />
+      <path d="M 1764 592 H 3380 Q 3392 592 3392 604 V 628 H 1752 V 604 Q 1752 592 1764 592 Z" fill="#1D4ED8" />
+      <text x="1768" y="614.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">POV 2: EXISTING BUSINESS ANALYSIS ENGINE (9 AUTOMATED MODULES + NEARBY COMPETITOR POSITIONING)</text>
+    </g>
+    <g id="band4a_geo">
+      <rect x="48" y="1094" width="3344" height="290" rx="12" ry="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.2" filter="url(#cardShadow)" />
+      <path d="M 60 1094 H 3380 Q 3392 1094 3392 1106 V 1130 H 48 V 1106 Q 48 1094 60 1094 Z" fill="#0F766E" />
+      <text x="64" y="1116.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">GEOSPATIAL DISCOVERY &amp; COMPETITOR INTELLIGENCE ENGINE (Google Maps / Places / Geocoding APIs  +  OpenStreetMap / Nominatim / Overpass API)</text>
+    </g>
+    <g id="band4_ext">
+      <rect x="48" y="1430" width="510" height="380" rx="12" ry="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 60 1430 H 546 Q 558 1430 558 1442 V 1466 H 48 V 1442 Q 48 1430 60 1430 Z" fill="#0F766E" />
+      <text x="64" y="1452.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">EXTERNAL DATA &amp; BENCHMARK SOURCES</text>
+    </g>
+    <g id="band4_intel">
+      <rect x="586" y="1430" width="940" height="380" rx="12" ry="12" fill="#EEF2FF" stroke="#4338CA" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 598 1430 H 1514 Q 1526 1430 1526 1442 V 1466 H 586 V 1442 Q 586 1430 598 1430 Z" fill="#3730A3" />
+      <text x="602" y="1452.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">SHARED INTELLIGENCE LAYER &amp; FASTAPI REST SERVICES (Pandas · NumPy · Scikit-learn · Statsmodels)</text>
+    </g>
+    <g id="band4_fin">
+      <rect x="1554" y="1430" width="780" height="380" rx="12" ry="12" fill="#ECFEFF" stroke="#0891B2" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 1566 1430 H 2322 Q 2334 1430 2334 1442 V 1466 H 1554 V 1442 Q 1554 1430 1566 1430 Z" fill="#0E7490" />
+      <text x="1570" y="1452.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">[9] SHARED FINANCIAL CALCULATION ENGINE (Python · Pandas · NumPy)</text>
+    </g>
+    <g id="band4_sim">
+      <rect x="2362" y="1430" width="1030" height="380" rx="12" ry="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 2374 1430 H 3380 Q 3392 1430 3392 1442 V 1466 H 2362 V 1442 Q 2362 1430 2374 1430 Z" fill="#6D28D9" />
+      <text x="2378" y="1452.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">[12] WHATIF SCENARIO SIMULATION ENGINE (SHARED FOR POV 1 &amp; POV 2)</text>
+    </g>
+    <g id="band5_risk">
+      <rect x="48" y="1862" width="3344" height="298" rx="14" ry="14" fill="#FFFBEB" stroke="#D97706" stroke-width="3" filter="url(#cardShadow)" />
+      <path d="M 62 1862 H 3378 Q 3392 1862 3392 1876 V 1900 H 48 V 1876 Q 48 1862 62 1862 Z" fill="#B45309" />
+      <text x="64" y="1885.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">[14] HIGHLIGHTED CENTRAL BUSINESS RISK ASSESSMENT ENGINE  [POST /api/location/risk-analysis — NO DOUBLE-COUNTING]</text>
+    </g>
+    <g id="risk_pipeline_box">
+      <rect x="966" y="1912" width="1624" height="232" rx="10" ry="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.8" filter="url(#cardShadow)" />
+      <path d="M 976 1912 H 2580 Q 2590 1912 2590 1922 V 1942 H 966 V 1922 Q 966 1912 976 1912 Z" fill="#FEF3C7" />
+      <text x="982" y="1931.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#92400E">DETERMINISTIC WEIGHTED RISK WORKFLOW (SEPARATE SCORES: BASELINE, BEST, EXPECTED, WORST &amp; CUSTOM)</text>
+    </g>
+    <g id="risk_output_box">
+      <rect x="2612" y="1912" width="760" height="232" rx="10" ry="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" filter="url(#cardShadow)" />
+    </g>
+    <g id="band6_db">
+      <rect x="48" y="2212" width="860" height="380" rx="12" ry="12" fill="#F1F5F9" stroke="#334155" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 60 2212 H 896 Q 908 2212 908 2224 V 2248 H 48 V 2224 Q 48 2212 60 2212 Z" fill="#1E293B" />
+      <text x="64" y="2234.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">DATABASE LAYER: POSTGRESQL / SUPABASE (OPTIONAL PERSISTENCE FOR MVP)</text>
+    </g>
+    <g id="band6_ai">
+      <rect x="936" y="2212" width="780" height="380" rx="12" ry="12" fill="#FAF5FF" stroke="#9333EA" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 948 2212 H 1704 Q 1716 2212 1716 2224 V 2248 H 936 V 2224 Q 936 2212 948 2212 Z" fill="#7E22CE" />
+      <text x="952" y="2234.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">[15] GEMINI AI BUSINESS &amp; COMPETITOR ADVISOR  [/api/location/ai-insights]</text>
+    </g>
+    <g id="band6_dec">
+      <rect x="1744" y="2212" width="690" height="380" rx="12" ry="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 1756 2212 H 2422 Q 2434 2212 2434 2224 V 2248 H 1744 V 2224 Q 1744 2212 1756 2212 Z" fill="#C2410C" />
+      <text x="1760" y="2234.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">FINAL BUSINESS DECISION ENGINE (MULTI-CRITERIA SYNTHESIS)</text>
+    </g>
+    <g id="band6_dash">
+      <rect x="2462" y="2212" width="930" height="380" rx="12" ry="12" fill="#ECFDF5" stroke="#047857" stroke-width="2" filter="url(#cardShadow)" />
+      <path d="M 2474 2212 H 3380 Q 3392 2212 3392 2224 V 2248 H 2462 V 2224 Q 2462 2212 2474 2212 Z" fill="#065F46" />
+      <text x="2478" y="2234.5" font-size="13" font-weight="700" letter-spacing="0.03em" fill="#FFFFFF">UNIFIED DASHBOARD, COMPETITOR MAP PAGE &amp; PDF EXPORT (VERCEL · RECHARTS · MAP)</text>
+    </g>
+  </g>
+  <g id="layer-cards">
+    <g id="brand_title_box">
+      <text x="82" y="70" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start">WHATIF – A 360° BUSINESS SIMULATOR  +  MAP COMPETITOR INTELLIGENCE</text>
+      <text x="82" y="88" font-size="12" font-weight="600" fill="#38BDF8" text-anchor="start">Simulate. Analyse. Predict. Decide.   |   CORE PRINCIPLE: ASK LESS FROM THE USER. ANALYSE MORE THROUGH THE SYSTEM.</text>
+      <text x="82" y="110" font-size="11.2" font-weight="500" fill="#E2E8F0" text-anchor="start" xml:space="preserve">• Frontend (Vercel): React.js · TypeScript · Tailwind CSS · Recharts · Interactive Map (Leaflet/OSM + Google Maps JS Adapter)</text>
+      <text x="82" y="129" font-size="11.2" font-weight="500" fill="#E2E8F0" text-anchor="start" xml:space="preserve">• Backend (Render): Python · FastAPI · REST APIs   |   Data Science: Pandas · NumPy · Scikit-learn · Statsmodels</text>
+      <text x="82" y="148" font-size="11.2" font-weight="500" fill="#E2E8F0" text-anchor="start" xml:space="preserve">• Geospatial &amp; Places: Google Maps/Places/Geocoding APIs (Env Keys) + OpenStreetMap / Nominatim / Overpass API</text>
+      <text x="82" y="167" font-size="11.2" font-weight="500" fill="#E2E8F0" text-anchor="start" xml:space="preserve">• AI &amp; Storage: Google Gemini API (Verified Insights Only) · PostgreSQL / Supabase (Optional MVP) · NO Login / Auth / Profiles</text>
+    </g>
+    <g id="node_user">
+      <rect x="1174" y="82" width="136" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
+      <text x="1242" y="105" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">USER</text>
+      <text x="1242" y="124" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" xml:space="preserve">Entrepreneur / Owner</text>
+    </g>
+    <g id="node_landing">
+      <rect x="1354" y="82" width="280" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
+      <text x="1494" y="105" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">LANDING PAGE (Vercel)</text>
+      <text x="1494" y="124" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" xml:space="preserve">React.js · TypeScript · Tailwind · No Auth</text>
+    </g>
+    <g id="node_pov_select">
+      <rect x="1680" y="82" width="624" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
+      <text x="1992" y="105" font-size="12.2" font-weight="700" fill="#1D4ED8" text-anchor="middle">SELECT BUSINESS PERSPECTIVE (SHARED CORE &amp; GEOSPATIAL ENGINES)</text>
+      <text x="1992" y="124" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" xml:space="preserve">Both POVs feed the unified Map Discovery, Financial, WhatIf Simulation, Risk &amp; Decision pipeline</text>
+    </g>
+    <g id="pov1_q_left">
+      <rect x="66" y="338" width="482" height="136" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="80" y="360" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">Business Idea &amp; Proposed Location (Q1 – Q3)</text>
+      <text x="80" y="378" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">1. What business do you want to start? (Name / description)</text>
+      <text x="80" y="397" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">2. Launch a product, service/business, or both?</text>
+      <text x="80" y="416" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">3. Proposed Location: Country · State · City · Locality · Address / PIN</text>
+      <text x="80" y="435" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">    ↳ Address search · Click interactive map · Drag pin (No manual lat/lng)</text>
+    </g>
+    <g id="pov1_q_right">
+      <rect x="564" y="338" width="478" height="136" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="578" y="360" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">Capital, Model &amp; Target (Q4 – Q6)</text>
+      <text x="578" y="378" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">4. What is your available investment?</text>
+      <text x="578" y="397" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">5. What is your preferred business model?</text>
+      <text x="578" y="416" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">6. Business objective or expected monthly profit?</text>
+      <text x="578" y="435" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">    ↳ Optional: Add multiple candidate locations to compare</text>
+    </g>
+    <g id="node_validation">
+      <rect x="1106" y="338" width="364" height="194" rx="8" ry="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" />
+      <text x="1120" y="360" font-size="12" font-weight="700" fill="#4338CA" text-anchor="start">[3] Input Validation Engine</text>
+      <text x="1120" y="378" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• FastAPI Pydantic bounds &amp; unit validation</text>
+      <text x="1120" y="398" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Excel / CSV parser &amp; column mapping</text>
+      <text x="1120" y="418" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Validates Country/State/City/Locality/PIN</text>
+      <text x="1120" y="438" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Tags provenance on every parameter</text>
+      <text x="1120" y="458" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Zero 100-field static forms!</text>
+    </g>
+    <g id="node_gap_router">
+      <rect x="1486" y="338" width="460" height="194" rx="8" ry="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" />
+      <text x="1500" y="360" font-size="12" font-weight="700" fill="#4338CA" text-anchor="start">[2] Dynamic Follow-Up &amp; 5-Way Gap Router</text>
+      <text x="1500" y="378" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">Resolves missing fields via 5 deterministic routes:</text>
+      <text x="1500" y="397.5" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">  ① Retrieve from reliable external / geo source</text>
+      <text x="1500" y="417" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">  ② Calculate from existing user inputs</text>
+      <text x="1500" y="436.5" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">  ③ Apply clearly labelled industry benchmark</text>
+      <text x="1500" y="456" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">  ④ Ask user 1 targeted follow-up question</text>
+      <text x="1500" y="475.5" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">  ⑤ Mark explicitly Unavailable (never invent)</text>
+    </g>
+    <g id="node_cat_mapper">
+      <rect x="1962" y="338" width="372" height="194" rx="8" ry="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" />
+      <text x="1976" y="360" font-size="12" font-weight="700" fill="#0F766E" text-anchor="start">Configurable Business Category Mapper</text>
+      <text x="1976" y="378" font-size="10.7" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">Maps business type → Direct &amp; Indirect categories:</text>
+      <text x="1976" y="397" font-size="10.7" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Coffee shop → cafés, tea, bakeries, juice, QSR</text>
+      <text x="1976" y="416" font-size="10.7" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Supermarket → grocery, convenience, wholesale</text>
+      <text x="1976" y="435" font-size="10.7" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Clothing → fashion, boutiques, garment, outlets</text>
+      <text x="1976" y="454" font-size="10.7" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Pharmacy → medical stores, healthcare retail</text>
+      <text x="1976" y="473" font-size="10.7" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Manufacturing → industrial, suppliers, clusters</text>
+    </g>
+    <g id="pov2_q_left">
+      <rect x="2398" y="338" width="482" height="136" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="2412" y="360" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">Business Profile &amp; Operating Location (Q1 – Q3)</text>
+      <text x="2412" y="378" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">1. What type of business do you operate?</text>
+      <text x="2412" y="397" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">2. Current Operating Location: Country · State · City · Locality · PIN</text>
+      <text x="2412" y="416" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">    ↳ Address search · Map click · Drag marker (Auto-geocoded)</text>
+      <text x="2412" y="435" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">3. What is your approximate monthly revenue?</text>
+    </g>
+    <g id="pov2_q_right">
+      <rect x="2896" y="338" width="478" height="136" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="2910" y="360" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">Costs, Challenge &amp; Target (Q4 – Q6)</text>
+      <text x="2910" y="378" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">4. What are your approximate monthly expenses?</text>
+      <text x="2910" y="397" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">5. What is your main business challenge?</text>
+      <text x="2910" y="416" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">6. What is your desired business improvement or target?</text>
+      <text x="2910" y="435" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">    ↳ Benchmarks position vs. discovered nearby rivals</text>
+    </g>
+    <g id="p1_A">
+      <rect x="68" y="642" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="82" y="664" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">A. Business Idea Analysis</text>
+      <text x="82" y="682" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Business feasibility &amp; model suitability</text>
+      <text x="82" y="698.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Industry analysis &amp; structural drivers</text>
+      <text x="82" y="715" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Business opportunities &amp; growth potential</text>
+    </g>
+    <g id="p1_B">
+      <rect x="606" y="642" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="620" y="664" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">B. Location &amp; Map Analysis</text>
+      <text x="620" y="682" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Geocoded local demand &amp; nearby competitors</text>
+      <text x="620" y="698.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Accessibility, rental benchmarks &amp; target footfall</text>
+      <text x="620" y="715" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Multi-location suitability comparison &amp; transport</text>
+    </g>
+    <g id="p1_C">
+      <rect x="1144" y="642" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="1158" y="664" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">C. Market &amp; Opportunity Analysis</text>
+      <text x="1158" y="682" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Market size, trends &amp; purchasing power</text>
+      <text x="1158" y="698.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Customer segments &amp; seasonality cycles</text>
+      <text x="1158" y="715" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Underserved niches &amp; differentiation gaps</text>
+    </g>
+    <g id="p1_D">
+      <rect x="68" y="770" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="82" y="792" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">D. Product Launch Analysis</text>
+      <text x="82" y="810" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Viability, cost, selling price &amp; packaging</text>
+      <text x="82" y="826.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Production reqs &amp; target customers</text>
+      <text x="82" y="843" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Competitor products, demand &amp; profitability</text>
+    </g>
+    <g id="p1_E">
+      <rect x="606" y="770" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="620" y="792" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">E. Multi-Product Comparison</text>
+      <text x="620" y="810" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Individual evaluation &amp; ranking</text>
+      <text x="620" y="826.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Product-wise CapEx, revenue &amp; margin</text>
+      <text x="620" y="843" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Break-even, product risk &amp; best combo</text>
+    </g>
+    <g id="p1_F">
+      <rect x="1144" y="770" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="1158" y="792" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">F. Financial Analysis</text>
+      <text x="1158" y="810" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Startup CapEx, fixed &amp; variable expenses</text>
+      <text x="1158" y="826.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Revenue, profit, break-even &amp; ROI</text>
+      <text x="1158" y="843" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Working capital, cash flow &amp; payback</text>
+    </g>
+    <g id="p1_G">
+      <rect x="68" y="898" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="82" y="920" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">G. Operational Analysis</text>
+      <text x="82" y="938" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Employees, salaries, equipment &amp; machinery</text>
+      <text x="82" y="954.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Suppliers, capacity, storage &amp; transport</text>
+      <text x="82" y="971" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Maintenance, licences &amp; compliance</text>
+    </g>
+    <g id="p1_H">
+      <rect x="606" y="898" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="620" y="920" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">H. Marketing Analysis</text>
+      <text x="620" y="938" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Target customers &amp; acquisition strategy</text>
+      <text x="620" y="954.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Marketing channels &amp; ad spend allocation</text>
+      <text x="620" y="971" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Sales channels &amp; distribution strategy</text>
+    </g>
+    <g id="p1_I">
+      <rect x="1144" y="898" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" />
+      <text x="1158" y="920" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">I. Business Forecasting</text>
+      <text x="1158" y="938" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Monthly revenue, expenses &amp; profit</text>
+      <text x="1158" y="954.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Cash flow &amp; growth trajectory projections</text>
+      <text x="1158" y="971" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Scenario-based startup forecasting</text>
+    </g>
+    <g id="p2_A">
+      <rect x="1772" y="642" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="1786" y="664" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">A. Business Health &amp; Positioning</text>
+      <text x="1786" y="682" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Revenue &amp; expense performance tracking</text>
+      <text x="1786" y="698.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Operating profitability &amp; cash flow health</text>
+      <text x="1786" y="715" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Nearby competitor positioning &amp; threat check</text>
+    </g>
+    <g id="p2_B">
+      <rect x="2310" y="642" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="2324" y="664" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">B. Sales Analysis</text>
+      <text x="2324" y="682" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Daily/monthly sales &amp; customer growth</text>
+      <text x="2324" y="698.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Avg order value (AOV) &amp; sales trends</text>
+      <text x="2324" y="715" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Product-wise &amp; branch-wise performance</text>
+    </g>
+    <g id="p2_C">
+      <rect x="2848" y="642" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="2862" y="664" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">C. Product Analysis</text>
+      <text x="2862" y="682" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Product profitability &amp; demand velocity</text>
+      <text x="2862" y="698.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Fast-moving vs. slow-moving SKUs</text>
+      <text x="2862" y="715" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Low-margin items &amp; SKU recommendations</text>
+    </g>
+    <g id="p2_D">
+      <rect x="1772" y="770" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="1786" y="792" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">D. Expense Optimization</text>
+      <text x="1786" y="810" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Fixed vs. variable cost breakdown</text>
+      <text x="1786" y="826.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• High expense &amp; unnecessary spend detection</text>
+      <text x="1786" y="843" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Cost reduction &amp; supplier opportunities</text>
+    </g>
+    <g id="p2_E">
+      <rect x="2310" y="770" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="2324" y="792" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">E. Inventory Analysis</text>
+      <text x="2324" y="810" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Stock levels &amp; reorder requirements</text>
+      <text x="2324" y="826.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Stock turnover &amp; holding costs</text>
+      <text x="2324" y="843" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Damaged and expired stock flags</text>
+    </g>
+    <g id="p2_F">
+      <rect x="2848" y="770" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="2862" y="792" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">F. Customer Analysis</text>
+      <text x="2862" y="810" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Customer retention &amp; acquisition rates</text>
+      <text x="2862" y="826.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Satisfaction &amp; repeat purchases</text>
+      <text x="2862" y="843" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Churn diagnostics vs. local rivals</text>
+    </g>
+    <g id="p2_G">
+      <rect x="1772" y="898" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="1786" y="920" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">G. Employee &amp; Operational</text>
+      <text x="1786" y="938" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Staff productivity &amp; salary ratio</text>
+      <text x="1786" y="954.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Workforce reqs &amp; operational efficiency</text>
+      <text x="1786" y="971" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Supplier performance evaluation</text>
+    </g>
+    <g id="p2_H">
+      <rect x="2310" y="898" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="2324" y="920" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">H. Growth &amp; Differentiation</text>
+      <text x="2324" y="938" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• New product intro &amp; price optimization</text>
+      <text x="2324" y="954.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Local market differentiation opportunities</text>
+      <text x="2324" y="971" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Branch expansion &amp; online sales expansion</text>
+    </g>
+    <g id="p2_I">
+      <rect x="2848" y="898" width="522" height="116" rx="8" ry="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+      <text x="2862" y="920" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">I. Financial Forecasting</text>
+      <text x="2862" y="938" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Future revenue, expenses &amp; profit</text>
+      <text x="2862" y="954.5" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Cash flow &amp; growth projections</text>
+      <text x="2862" y="971" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Baseline vs. optimization forecasts</text>
+    </g>
+    <g id="geo_geocode">
+      <rect x="68" y="1144" width="690" height="224" rx="8" ry="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5" />
+      <text x="82" y="1166" font-size="12.2" font-weight="700" fill="#0F766E" text-anchor="start">Geocoding Engine  [POST /api/location/geocode]</text>
+      <text x="82" y="1184" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Converts Country, State, City, Locality, Address &amp; PIN → Lat/Lng</text>
+      <text x="82" y="1204" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Supports Interactive Map click &amp; marker drag reverse-geocoding</text>
+      <text x="82" y="1224" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Primary: Google Geocoding API (Env Key) | Default/Fallback: OSM Nominatim</text>
+      <text x="82" y="1244" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• TTL caching, request validation &amp; rate-limit protection</text>
+      <text x="82" y="1264" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Category Engine resolves Direct, Indirect, Complementary &amp; Supplier queries</text>
+    </g>
+    <g id="geo_discovery">
+      <rect x="778" y="1144" width="940" height="224" rx="8" ry="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5" />
+      <text x="792" y="1166" font-size="12" font-weight="700" fill="#0F766E" text-anchor="start">Nearby Business Discovery &amp; Competitor Extraction  [/nearby-businesses · /competitor-search · /competitor-details]</text>
+      <text x="792" y="1184" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Configurable Radii: 500 m · 1 km · 3 km · 5 km · 10 km · 15 km · Custom radius</text>
+      <text x="792" y="1204" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Combines Google Places Nearby/Text Search &amp; OSM Overpass API with pagination &amp; provider-ID deduplication</text>
+      <text x="792" y="1224" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Extracted Public Fields: Name, Category, Address, Lat/Lng, Distance, Rating, Reviews, Hours, Website, Phone, Status, Photos</text>
+      <text x="792" y="1244" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Transparency: Displays actual count discovered + data source &amp; retrieval time (never claims 100% coverage)</text>
+      <text x="792" y="1264" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• STRICT GUARDRAIL: Never invents competitor revenue, profit, sales volume, market share, customer counts or prices</text>
+    </g>
+    <g id="geo_density">
+      <rect x="1738" y="1144" width="808" height="224" rx="8" ry="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5" />
+      <text x="1752" y="1166" font-size="12" font-weight="700" fill="#0F766E" text-anchor="start">Competition Density &amp; Location Comparison  [POST /api/location/compare]</text>
+      <text x="1752" y="1184" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Calculates: Direct, Indirect &amp; Related counts · Concentration by radius band</text>
+      <text x="1752" y="1204" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Category distribution · Distance distribution · High vs. low density geographic clusters</text>
+      <text x="1752" y="1224" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Multi-Location Comparison: Compares multiple candidate sites across density,</text>
+      <text x="1752" y="1244" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">  accessibility, rent benchmarks, demand indicators &amp; target customer proximity</text>
+      <text x="1752" y="1264" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Transparent suitability ranking (Never assumes low competitor count = high demand!)</text>
+    </g>
+    <g id="geo_opp">
+      <rect x="2566" y="1144" width="806" height="224" rx="8" ry="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5" />
+      <text x="2580" y="1166" font-size="12" font-weight="700" fill="#0F766E" text-anchor="start">Market Opportunity Engine  [POST /api/location/market-analysis]</text>
+      <text x="2580" y="1184" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Analyses category concentration, direct vs. indirect rivalry &amp; complementary anchors</text>
+      <text x="2580" y="1204" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Evaluates accessibility, demographic &amp; demand signals, rent benchmarks &amp; gaps</text>
+      <text x="2580" y="1224" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Identifies: Highly competitive zones · Potentially underserved zones · Differentiation opps</text>
+      <text x="2580" y="1244" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Explicitly documents data limitations &amp; assumptions</text>
+      <text x="2580" y="1264" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• GUARDRAIL: Never claims an underserved area guarantees business success</text>
+    </g>
+    <g id="fin_capex">
+      <rect x="1572" y="1478" width="364" height="156" rx="8" ry="8" fill="#FFFFFF" stroke="#67E8F9" stroke-width="1.5" />
+      <text x="1586" y="1500" font-size="12" font-weight="700" fill="#0E7490" text-anchor="start">Cost, Capital &amp; Location Rent Model</text>
+      <text x="1586" y="1518" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Startup CapEx &amp; equipment/machinery</text>
+      <text x="1586" y="1538" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Fixed costs (rent benchmarks, salaries, licences)</text>
+      <text x="1586" y="1558" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Variable costs (COGS, packaging, ads)</text>
+      <text x="1586" y="1578" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Working capital &amp; liquidity buffer checks</text>
+    </g>
+    <g id="fin_kpis">
+      <rect x="1952" y="1478" width="364" height="156" rx="8" ry="8" fill="#FFFFFF" stroke="#67E8F9" stroke-width="1.5" />
+      <text x="1966" y="1500" font-size="12" font-weight="700" fill="#0E7490" text-anchor="start">Profitability, Cash Flow &amp; ROI</text>
+      <text x="1966" y="1518" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Revenue &amp; gross/net profit calculations</text>
+      <text x="1966" y="1538" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Profit margin % &amp; unit contribution</text>
+      <text x="1966" y="1558" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Break-even point (units &amp; months)</text>
+      <text x="1966" y="1578" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• ROI %, cash flow &amp; investment recovery period</text>
+    </g>
+    <g id="fin_integrity">
+      <rect x="1572" y="1648" width="744" height="148" rx="8" ry="8" fill="#FFFFFF" stroke="#67E8F9" stroke-width="1.5" />
+      <text x="1586" y="1670" font-size="12" font-weight="700" fill="#0E7490" text-anchor="start">Deterministic Computation &amp; Provenance Ledger</text>
+      <text x="1586" y="1688" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Computes deterministic financial baseline shared by POV 1 &amp; POV 2</text>
+      <text x="1586" y="1707" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Preserves strict provenance tags on every metric:</text>
+      <text x="1586" y="1726" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">  [User Actual]  [Verified External]  [Labelled Benchmark]  [System Estimate]  [Unavailable]</text>
+      <text x="1586" y="1745" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Feeds verified baseline directly into WhatIf Simulation &amp; Central Risk Engine</text>
+    </g>
+    <g id="sim_levers">
+      <rect x="2380" y="1478" width="994" height="128" rx="8" ry="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" />
+      <text x="2394" y="1500" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="start">13 Interactive Business Stress &amp; Growth Levers</text>
+      <text x="2394" y="1518" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Demand &amp; Pricing:  Sales Decrease  |  Sales Increase  |  Product Price Changes  |  Customer Demand Changes</text>
+      <text x="2394" y="1538" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Cost Shocks:       Raw Material Cost Changes  |  Rent Increases  |  Salary Changes  |  Marketing Budget Changes  |  Supplier Delays</text>
+      <text x="2394" y="1558" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Strategic Moves:   New Product Launch  |  New Branch Expansion  |  Increased Production  |  Additional Investment</text>
+    </g>
+    <g id="sim_scenarios">
+      <rect x="2380" y="1620" width="488" height="176" rx="8" ry="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" />
+      <text x="2394" y="1642" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="start">5 Generated Comparison Scenarios</text>
+      <text x="2394" y="1660" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">1. Baseline Scenario (Current / initial model)</text>
+      <text x="2394" y="1680" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">2. Best-Case Scenario (Favorable upside bounds)</text>
+      <text x="2394" y="1700" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">3. Expected-Case Scenario (Most likely median)</text>
+      <text x="2394" y="1720" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">4. Worst-Case Scenario (Downside stress test)</text>
+      <text x="2394" y="1740" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">5. Custom WhatIf Scenario (Interactive levers)</text>
+    </g>
+    <g id="sim_recalc">
+      <rect x="2884" y="1620" width="490" height="176" rx="8" ry="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" />
+      <text x="2898" y="1642" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="start">Recalculated Outputs Across All 5 Scenarios</text>
+      <text x="2898" y="1660" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Revenue &amp; Expenses  (Side-by-side comparison)</text>
+      <text x="2898" y="1680" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Net Profit &amp; Profit Margin %</text>
+      <text x="2898" y="1700" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Break-Even Shift &amp; ROI %</text>
+      <text x="2898" y="1720" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Monthly Cash Flow &amp; Runway Impact</text>
+      <text x="2898" y="1740" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Feeds Scenario Snapshots → Risk Score Engine</text>
+    </g>
+    <g id="risk_geo_feed">
+      <rect x="68" y="1912" width="874" height="78" rx="8" ry="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
+      <text x="82" y="1934" font-size="11.4" font-weight="700" fill="#0F766E" text-anchor="start">Map &amp; Competitor Risk Feed (Deduplicated against Market &amp; Financial Indicators)</text>
+      <text x="82" y="1952" font-size="10.6" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">Direct competitor concentration · Indirect competitor concentration · Distance to rivals · Accessibility · Demand · Location suitability · Category rivalry</text>
+    </g>
+    <g id="risk_pov1">
+      <rect x="68" y="1998" width="430" height="146" rx="8" ry="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5" />
+      <text x="82" y="2020" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="start">POV 1 Combined Risk Factors (9)</text>
+      <text x="82" y="2038" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Market · Location · Product · Investment</text>
+      <text x="82" y="2056.5" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Financial · Competition · Operational</text>
+      <text x="82" y="2075" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Supplier · Customer Demand Risk</text>
+      <text x="82" y="2093.5" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">↳ Isolates Location &amp; Competition % share</text>
+    </g>
+    <g id="risk_pov2">
+      <rect x="512" y="1998" width="430" height="146" rx="8" ry="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+      <text x="526" y="2020" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="start">POV 2 Combined Risk Factors (10)</text>
+      <text x="526" y="2038" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Revenue · Expense · Cash Flow · Debt</text>
+      <text x="526" y="2056.5" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Product · Inventory · Retention · Employee</text>
+      <text x="526" y="2075" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Supplier · Expansion Risk</text>
+      <text x="526" y="2093.5" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">↳ Isolates Location &amp; Competition % share</text>
+    </g>
+    <g id="db_actual">
+      <rect x="66" y="2306" width="432" height="270" rx="8" ry="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+      <text x="80" y="2328" font-size="12" font-weight="700" fill="#1E293B" text-anchor="start">Actual, Verified &amp; Core Entities (15 Tables)</text>
+      <text x="80" y="2346" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Business: Business Details · Business Parameters</text>
+      <text x="80" y="2366.5" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Catalog:  Products · Product Costs · Product Pricing</text>
+      <text x="80" y="2387" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Geo/Mkt:  Market Information · Location Information</text>
+      <text x="80" y="2407.5" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">            Competitor Information (Cached w/ Source)</text>
+      <text x="80" y="2428" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Ledgers:  Financial Records · Revenue Records</text>
+      <text x="80" y="2448.5" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">            Expense Records · Inventory Records</text>
+      <text x="80" y="2469" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Ops:      Customer Records · Employee Records</text>
+      <text x="80" y="2489.5" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">            Supplier Records</text>
+    </g>
+    <g id="db_sim">
+      <rect x="514" y="2306" width="376" height="270" rx="8" ry="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5" />
+      <text x="528" y="2328" font-size="12" font-weight="700" fill="#334155" text-anchor="start">Hypothetical &amp; Analytical Entities (7 Tables)</text>
+      <text x="528" y="2346" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Simulation Scenarios</text>
+      <text x="528" y="2368" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Simulation Results</text>
+      <text x="528" y="2390" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Forecast Results</text>
+      <text x="528" y="2412" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Risk Indicators (incl. Map Density)</text>
+      <text x="528" y="2434" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Risk Assessment Results</text>
+      <text x="528" y="2456" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• AI Recommendations</text>
+      <text x="528" y="2478" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Decision Reports</text>
+    </g>
+    <g id="ai_left">
+      <rect x="954" y="2310" width="364" height="266" rx="8" ry="8" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="1.5" />
+      <text x="968" y="2332" font-size="11.8" font-weight="700" fill="#7E22CE" text-anchor="start">Business, Financial &amp; Risk Advisory</text>
+      <text x="968" y="2350" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Business idea &amp; product launch recs</text>
+      <text x="968" y="2373" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Market opportunity &amp; financial explanations</text>
+      <text x="968" y="2396" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Business improvement suggestions</text>
+      <text x="968" y="2419" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Risk explanations &amp; mitigation strategies</text>
+      <text x="968" y="2442" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• WhatIf scenario interpretations</text>
+      <text x="968" y="2465" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Business roadmap &amp; decision narrative</text>
+    </g>
+    <g id="ai_right">
+      <rect x="1334" y="2310" width="364" height="266" rx="8" ry="8" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="1.5" />
+      <text x="1348" y="2332" font-size="11.8" font-weight="700" fill="#7E22CE" text-anchor="start">8 Map Competitor Intelligence Insights</text>
+      <text x="1348" y="2350" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">1. Area competitiveness assessment</text>
+      <text x="1348" y="2373" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">2. Closest direct competitors identification</text>
+      <text x="1348" y="2396" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">3. Indirect competitors analysis</text>
+      <text x="1348" y="2419" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">4. Existing products/services summary</text>
+      <text x="1348" y="2442" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">5. Differentiation &amp; positioning opportunities</text>
+      <text x="1348" y="2465" font-size="11" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">6. Location risks, improvements &amp; alt-site advice</text>
+    </g>
+    <g id="dec_eval">
+      <rect x="1762" y="2262" width="654" height="132" rx="8" ry="8" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5" />
+      <text x="1776" y="2284" font-size="12" font-weight="700" fill="#C2410C" text-anchor="start">Evaluates 10 Synthesized Dimensions (Financial + Map + Risk)</text>
+      <text x="1776" y="2302" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">1. Market feasibility   ·  2. Location suitability (Map)   ·  3. Product viability</text>
+      <text x="1776" y="2322.5" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">4. Financial feasibility · 5. Operational feasibility · 6. Customer demand</text>
+      <text x="1776" y="2343" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">7. Competition (Direct/Indirect) · 8. Profitability · 9. Scenarios · 10. Risk Score %</text>
+    </g>
+    <g id="dash_map_page">
+      <rect x="2480" y="2262" width="438" height="246" rx="8" ry="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
+      <text x="2494" y="2284" font-size="11.8" font-weight="700" fill="#0F766E" text-anchor="start">MARKET &amp; COMPETITOR MAP ANALYSIS Page</text>
+      <text x="2494" y="2302" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Large interactive map w/ marker clustering</text>
+      <text x="2494" y="2322" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• 5 distinct marker styles: Proposed, Direct,</text>
+      <text x="2494" y="2342" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">  Indirect, Related &amp; Suppliers/Distributors</text>
+      <text x="2494" y="2362" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Radius selector (500m–15km) + category,</text>
+      <text x="2494" y="2382" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">  distance, rating &amp; competitor type filters</text>
+      <text x="2494" y="2402" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Synced list view ↔ clickable detail panel</text>
+      <text x="2494" y="2422" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Density charts, Location Comparison &amp; Opp.</text>
+    </g>
+    <g id="dash_metrics">
+      <rect x="2934" y="2262" width="440" height="246" rx="8" ry="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5" />
+      <text x="2948" y="2284" font-size="11.8" font-weight="700" fill="#065F46" text-anchor="start">Unified 360° Results Dashboard</text>
+      <text x="2948" y="2302" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Business overview, market &amp; location score</text>
+      <text x="2948" y="2322" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Product analysis &amp; multi-product ranking</text>
+      <text x="2948" y="2342" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Investment, revenue, expense &amp; profit charts</text>
+      <text x="2948" y="2362" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Break-even, ROI &amp; cash flow projections</text>
+      <text x="2948" y="2382" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Best / Expected / Worst / Custom scenarios</text>
+      <text x="2948" y="2402" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Business Risk Score (XX%) &amp; contributors</text>
+      <text x="2948" y="2422" font-size="10.8" font-weight="500" fill="#334155" text-anchor="start" xml:space="preserve">• Gemini AI insights, Decision &amp; Action plan</text>
+    </g>
+  </g>
+  <g id="layer-pills">
+    <g id="pill_pov1">
+      <rect x="1174" y="162" width="545" height="66" rx="8" ry="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2" />
+      <text x="1446.5" y="189.06" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">POV 1: START A NEW BUSINESS (Startup)</text>
+      <text x="1446.5" y="209.51999999999998" font-size="10.6" font-weight="500" fill="#166534" text-anchor="middle">Proposed location map discovery, multi-location compare, feasibility &amp; launch</text>
+    </g>
+    <g id="pill_pov2">
+      <rect x="1758" y="162" width="545" height="66" rx="8" ry="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+      <text x="2030.5" y="189.06" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">POV 2: ANALYSE MY EXISTING BUSINESS</text>
+      <text x="2030.5" y="209.51999999999998" font-size="10.6" font-weight="500" fill="#1E40AF" text-anchor="middle">Operating location competitor map, positioning threats, health &amp; growth</text>
+    </g>
+    <g id="prov_1">
+      <rect x="2370" y="84" width="320" height="66" rx="8" ry="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6" />
+      <text x="2530" y="111.06" font-size="11.8" font-weight="700" fill="#1E3A8A" text-anchor="middle">1. User-Provided Info</text>
+      <text x="2530" y="131.51999999999998" font-size="10.6" font-weight="500" fill="#1E3A8A" text-anchor="middle">6 core inputs + CSV/Excel + Map pin</text>
+    </g>
+    <g id="prov_2">
+      <rect x="2708" y="84" width="332" height="66" rx="8" ry="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.6" />
+      <text x="2874" y="111.06" font-size="11.8" font-weight="700" fill="#115E59" text-anchor="middle">2. Verified External Data</text>
+      <text x="2874" y="131.51999999999998" font-size="10.6" font-weight="500" fill="#115E59" text-anchor="middle">Places, OSM Overpass, Geo APIs + timestamps</text>
+    </g>
+    <g id="prov_3">
+      <rect x="3058" y="84" width="314" height="66" rx="8" ry="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.6" />
+      <text x="3215" y="111.06" font-size="11.8" font-weight="700" fill="#4C1D95" text-anchor="middle">3. Industry Benchmarks</text>
+      <text x="3215" y="131.51999999999998" font-size="10.6" font-weight="500" fill="#4C1D95" text-anchor="middle">Labelled sector &amp; rental norms</text>
+    </g>
+    <g id="prov_4">
+      <rect x="2370" y="160" width="460" height="66" rx="8" ry="8" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.6" />
+      <text x="2600" y="187.06" font-size="11.8" font-weight="700" fill="#312E81" text-anchor="middle">4. System-Generated Estimates</text>
+      <text x="2600" y="207.51999999999998" font-size="10.6" font-weight="500" fill="#312E81" text-anchor="middle">Pandas / NumPy / Statsmodels deterministic math</text>
+    </g>
+    <g id="prov_5">
+      <rect x="2848" y="160" width="524" height="66" rx="8" ry="8" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.6" />
+      <text x="3110" y="187.06" font-size="11.8" font-weight="700" fill="#881337" text-anchor="middle">5. Unavailable / Assumptions (ZERO FABRICATION)</text>
+      <text x="3110" y="207.51999999999998" font-size="10.6" font-weight="500" fill="#881337" text-anchor="middle">NEVER invent competitor revenue, profit, sales, share, customer counts or prices</text>
+    </g>
+    <g id="pov1_upload_bar">
+      <rect x="66" y="486" width="976" height="46" rx="8" ry="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" />
+      <text x="554" y="512.955" font-size="11.3" font-weight="700" fill="#15803D" text-anchor="middle">+ Multi-Product Entry Builder (Add Multiple Products)   |   + Optional Excel / CSV File Upload (Product &amp; Cost Sheets)</text>
+    </g>
+    <g id="pov2_upload_bar">
+      <rect x="2398" y="486" width="976" height="46" rx="8" ry="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+      <text x="2886" y="512.955" font-size="11.3" font-weight="700" fill="#1D4ED8" text-anchor="middle">+ Optional Excel / CSV Upload for Historical Business Data (Sales, Expenses, Products, Inventory, Customers)</text>
+    </g>
+    <g id="ext_1">
+      <rect x="66" y="1478" width="474" height="54" rx="8" ry="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4" />
+      <text x="303" y="1500.14" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">Google Maps / Places / Geocoding APIs</text>
+      <text x="303" y="1516.88" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Primary live geo &amp; places (env var keys, cached)</text>
+    </g>
+    <g id="ext_2">
+      <rect x="66" y="1542" width="474" height="54" rx="8" ry="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4" />
+      <text x="303" y="1564.14" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">OpenStreetMap / Nominatim / Overpass</text>
+      <text x="303" y="1580.88" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Default zero-key open geospatial &amp; POI provider</text>
+    </g>
+    <g id="ext_3">
+      <rect x="66" y="1606" width="474" height="54" rx="8" ry="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4" />
+      <text x="303" y="1628.14" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">Market Research &amp; Demographic Sources</text>
+      <text x="303" y="1644.88" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Purchasing power, market size &amp; demand trends</text>
+    </g>
+    <g id="ext_4">
+      <rect x="66" y="1670" width="474" height="54" rx="8" ry="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4" />
+      <text x="303" y="1692.14" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">Industry Benchmark Datasets</text>
+      <text x="303" y="1708.88" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Labelled sector cost ratios &amp; rental benchmarks</text>
+    </g>
+    <g id="ext_5">
+      <rect x="66" y="1734" width="474" height="54" rx="8" ry="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4" />
+      <text x="303" y="1756.14" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">Excel &amp; CSV Uploaded Data</text>
+      <text x="303" y="1772.88" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">User historical ledgers &amp; multi-product catalogs</text>
+    </g>
+    <g id="eng_4">
+      <rect x="604" y="1478" width="446" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" />
+      <text x="827" y="1502.6" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">[4] External Data Retrieval Engine</text>
+      <text x="827" y="1521.2" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Orchestrates geo, places, research &amp; caching</text>
+    </g>
+    <g id="eng_5">
+      <rect x="1060" y="1478" width="446" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" />
+      <text x="1283" y="1502.6" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">[5] Market Research Engine</text>
+      <text x="1283" y="1521.2" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">TAM/SAM sizing, seasonality &amp; demand gaps</text>
+    </g>
+    <g id="eng_6">
+      <rect x="604" y="1548" width="446" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" />
+      <text x="827" y="1572.6" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">[6] Location Intelligence Engine</text>
+      <text x="827" y="1591.2" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Suitability score, accessibility &amp; rent checks</text>
+    </g>
+    <g id="eng_7">
+      <rect x="1060" y="1548" width="446" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" />
+      <text x="1283" y="1572.6" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">[7] Competitor Analysis Engine</text>
+      <text x="1283" y="1591.2" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Direct vs. indirect rivalry &amp; density clustering</text>
+    </g>
+    <g id="eng_8">
+      <rect x="604" y="1618" width="446" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" />
+      <text x="827" y="1642.6" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">[8] Product Analysis Engine</text>
+      <text x="827" y="1661.2" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Unit viability, SKU ranking &amp; fast/slow movers</text>
+    </g>
+    <g id="eng_10">
+      <rect x="1060" y="1618" width="446" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" />
+      <text x="1283" y="1642.6" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">[10] Business Feasibility Engine</text>
+      <text x="1283" y="1661.2" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Multi-factor operational &amp; market scoring</text>
+    </g>
+    <g id="eng_11">
+      <rect x="604" y="1688" width="446" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" />
+      <text x="827" y="1712.6" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">[11] Forecasting Engine</text>
+      <text x="827" y="1731.2" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Time-series &amp; ML projections (Statsmodels/Sklearn)</text>
+    </g>
+    <g id="eng_13">
+      <rect x="1060" y="1688" width="446" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" />
+      <text x="1283" y="1712.6" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">[13] Sensitivity Analysis Engine</text>
+      <text x="1283" y="1731.2" font-size="10.6" font-weight="500" fill="#475569" text-anchor="middle">Variable elasticity &amp; break-even inflection</text>
+    </g>
+    <g id="api_endpoints_strip">
+      <rect x="604" y="1758" width="904" height="40" rx="8" ry="8" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.3" />
+      <text x="1056" y="1781.71" font-size="10.6" font-weight="700" fill="#1E1B4B" text-anchor="middle">8 Location APIs: /geocode · /nearby-businesses · /competitor-search · /market-analysis · /compare · /competitor-details · /risk-analysis · /ai-insights</text>
+    </g>
+    <g id="rstep_1">
+      <rect x="982" y="1956" width="158" height="66" rx="8" ry="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+      <text x="1061" y="1983.06" font-size="10.6" font-weight="700" fill="#78350F" text-anchor="middle">1. Analysis &amp;</text>
+      <text x="1061" y="2003.52" font-size="10.6" font-weight="500" fill="#78350F" text-anchor="middle">Map Results</text>
+    </g>
+    <g id="rstep_2">
+      <rect x="1160" y="1956" width="158" height="66" rx="8" ry="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+      <text x="1239" y="1983.06" font-size="10.6" font-weight="700" fill="#78350F" text-anchor="middle">2. Risk Indicator</text>
+      <text x="1239" y="2003.52" font-size="10.6" font-weight="500" fill="#78350F" text-anchor="middle">Extraction</text>
+    </g>
+    <g id="rstep_3">
+      <rect x="1338" y="1956" width="158" height="66" rx="8" ry="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+      <text x="1417" y="1983.06" font-size="10.6" font-weight="700" fill="#78350F" text-anchor="middle">3. Individual</text>
+      <text x="1417" y="2003.52" font-size="10.6" font-weight="500" fill="#78350F" text-anchor="middle">Factor Scoring</text>
+    </g>
+    <g id="rstep_4">
+      <rect x="1516" y="1956" width="158" height="66" rx="8" ry="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+      <text x="1595" y="1983.06" font-size="10.6" font-weight="700" fill="#78350F" text-anchor="middle">4. Data</text>
+      <text x="1595" y="2003.52" font-size="10.6" font-weight="500" fill="#78350F" text-anchor="middle">Normalization</text>
+    </g>
+    <g id="rstep_5">
+      <rect x="1694" y="1956" width="158" height="66" rx="8" ry="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+      <text x="1773" y="1983.06" font-size="10.6" font-weight="700" fill="#78350F" text-anchor="middle">5. Weighted</text>
+      <text x="1773" y="2003.52" font-size="10.6" font-weight="500" fill="#78350F" text-anchor="middle">Risk Calc</text>
+    </g>
+    <g id="rstep_6">
+      <rect x="1872" y="1956" width="158" height="66" rx="8" ry="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
+      <text x="1951" y="1983.06" font-size="10.6" font-weight="700" fill="#991B1B" text-anchor="middle">6. Overall</text>
+      <text x="1951" y="2003.52" font-size="10.6" font-weight="500" fill="#991B1B" text-anchor="middle">Risk Score %</text>
+    </g>
+    <g id="rstep_7">
+      <rect x="2050" y="1956" width="158" height="66" rx="8" ry="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+      <text x="2129" y="1983.06" font-size="10.6" font-weight="700" fill="#78350F" text-anchor="middle">7. Risk</text>
+      <text x="2129" y="2003.52" font-size="10.6" font-weight="500" fill="#78350F" text-anchor="middle">Category</text>
+    </g>
+    <g id="rstep_8">
+      <rect x="2228" y="1956" width="158" height="66" rx="8" ry="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+      <text x="2307" y="1983.06" font-size="10.6" font-weight="700" fill="#78350F" text-anchor="middle">8. Top Risk</text>
+      <text x="2307" y="2003.52" font-size="10.6" font-weight="500" fill="#78350F" text-anchor="middle">Contributors</text>
+    </g>
+    <g id="rstep_9">
+      <rect x="2406" y="1956" width="158" height="66" rx="8" ry="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+      <text x="2485" y="1983.06" font-size="10.6" font-weight="700" fill="#78350F" text-anchor="middle">9. Mitigation</text>
+      <text x="2485" y="2003.52" font-size="10.6" font-weight="500" fill="#78350F" text-anchor="middle">Actions</text>
+    </g>
+    <g id="risk_guardrail">
+      <rect x="982" y="2042" width="1592" height="86" rx="8" ry="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4" />
+      <text x="1778" y="2077.26" font-size="11.5" font-weight="700" fill="#9A3412" text-anchor="middle">TRANSPARENT WEIGHTED MODEL · NO DOUBLE-COUNTING · NON-RANDOMIZED</text>
+      <text x="1778" y="2103.92" font-size="10.6" font-weight="500" fill="#7C2D12" text-anchor="middle">Shows exact Location &amp; Competition contribution to final score. Estimated risk exposure score (NOT guaranteed failure probability). NEVER randomly generated by Gemini.</text>
+    </g>
+    <g id="risk_score_hero">
+      <rect x="2630" y="1926" width="724" height="72" rx="10" ry="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" />
+      <text x="2992" y="1955.52" font-size="15" font-weight="700" fill="#991B1B" text-anchor="middle">OVERALL BUSINESS RISK SCORE: XX%</text>
+      <text x="2992" y="1977.84" font-size="10.6" font-weight="500" fill="#B91C1C" text-anchor="middle">Per-scenario scores + Location &amp; Competition % contribution breakdown</text>
+    </g>
+    <g id="rt_1">
+      <rect x="2630" y="2016" width="138" height="112" rx="8" ry="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6" />
+      <text x="2699" y="2061.92" font-size="13" font-weight="700" fill="#14532D" text-anchor="middle">0–20%</text>
+      <text x="2699" y="2096.64" font-size="10.6" font-weight="500" fill="#14532D" text-anchor="middle">Very Low</text>
+    </g>
+    <g id="rt_2">
+      <rect x="2776" y="2016" width="138" height="112" rx="8" ry="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.6" />
+      <text x="2845" y="2061.92" font-size="13" font-weight="700" fill="#134E4A" text-anchor="middle">21–40%</text>
+      <text x="2845" y="2096.64" font-size="10.6" font-weight="500" fill="#134E4A" text-anchor="middle">Low</text>
+    </g>
+    <g id="rt_3">
+      <rect x="2922" y="2016" width="138" height="112" rx="8" ry="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6" />
+      <text x="2991" y="2061.92" font-size="13" font-weight="700" fill="#78350F" text-anchor="middle">41–60%</text>
+      <text x="2991" y="2096.64" font-size="10.6" font-weight="500" fill="#78350F" text-anchor="middle">Moderate</text>
+    </g>
+    <g id="rt_4">
+      <rect x="3068" y="2016" width="138" height="112" rx="8" ry="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6" />
+      <text x="3137" y="2061.92" font-size="13" font-weight="700" fill="#7C2D12" text-anchor="middle">61–80%</text>
+      <text x="3137" y="2096.64" font-size="10.6" font-weight="500" fill="#7C2D12" text-anchor="middle">High</text>
+    </g>
+    <g id="rt_5">
+      <rect x="3214" y="2016" width="138" height="112" rx="8" ry="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6" />
+      <text x="3283" y="2061.92" font-size="13" font-weight="700" fill="#7F1D1D" text-anchor="middle">81–100%</text>
+      <text x="3283" y="2096.64" font-size="10.6" font-weight="500" fill="#7F1D1D" text-anchor="middle">Very High</text>
+    </g>
+    <g id="db_rule">
+      <rect x="66" y="2260" width="824" height="34" rx="6" ry="6" fill="#E2E8F0" stroke="#475569" stroke-width="1.2" />
+      <text x="478" y="2280.85" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">STRICT DATA SEPARATION: Actual Historical &amp; Discovered Geo Data  ≠  Hypothetical Simulation &amp; Forecast Results</text>
+    </g>
+    <g id="ai_guard">
+      <rect x="954" y="2260" width="744" height="38" rx="6" ry="6" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3" />
+      <text x="1326" y="2282.745" font-size="10.7" font-weight="700" fill="#6B21A8" text-anchor="middle">GROUNDING GUARDRAIL: Receives ONLY verified metrics, discovered competitors &amp; timestamps — NEVER invents data</text>
+    </g>
+    <g id="ver_1">
+      <rect x="1762" y="2408" width="320" height="48" rx="8" ry="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6" />
+      <text x="1922" y="2436.025" font-size="11.5" font-weight="700" fill="#14532D" text-anchor="middle">1. PROCEED</text>
+    </g>
+    <g id="ver_2">
+      <rect x="2096" y="2408" width="320" height="48" rx="8" ry="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6" />
+      <text x="2256" y="2436.025" font-size="11.5" font-weight="700" fill="#78350F" text-anchor="middle">2. PROCEED WITH CAUTION</text>
+    </g>
+    <g id="ver_3">
+      <rect x="1762" y="2466" width="320" height="48" rx="8" ry="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6" />
+      <text x="1922" y="2494.025" font-size="11.5" font-weight="700" fill="#7C2D12" text-anchor="middle">3. RECONSIDER</text>
+    </g>
+    <g id="ver_4">
+      <rect x="2096" y="2466" width="320" height="48" rx="8" ry="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6" />
+      <text x="2256" y="2494.025" font-size="11.5" font-weight="700" fill="#7F1D1D" text-anchor="middle">4. IMPROVE BEFORE LAUNCHING</text>
+    </g>
+    <g id="dec_reason">
+      <rect x="1762" y="2526" width="654" height="50" rx="8" ry="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.4" />
+      <text x="2089" y="2555.025" font-size="11.5" font-weight="700" fill="#C2410C" text-anchor="middle">Outputs: Final Verdict + Decision Reasons + Prioritized Action Plan</text>
+    </g>
+    <g id="dash_pdf">
+      <rect x="2480" y="2520" width="894" height="56" rx="10" ry="10" fill="#065F46" stroke="#064E3B" stroke-width="2" />
+      <text x="2927" y="2542.96" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">DOWNLOADABLE PDF BUSINESS DECISION REPORT</text>
+      <text x="2927" y="2560.32" font-size="10.6" font-weight="500" fill="#A7F3D0" text-anchor="middle">Executive Decision · Financials · WhatIf Scenarios · Competitor Map Summary · Risk Score · AI Roadmap</text>
+    </g>
+  </g>
+  <g id="layer-connectors">
+    <g id="redge_1">
+      <polyline points="1140,1989 1160,1989" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-B45309)" />
+    </g>
+    <g id="redge_2">
+      <polyline points="1318,1989 1338,1989" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-B45309)" />
+    </g>
+    <g id="redge_3">
+      <polyline points="1496,1989 1516,1989" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-B45309)" />
+    </g>
+    <g id="redge_4">
+      <polyline points="1674,1989 1694,1989" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-B45309)" />
+    </g>
+    <g id="redge_5">
+      <polyline points="1852,1989 1872,1989" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-B45309)" />
+    </g>
+    <g id="redge_6">
+      <polyline points="2030,1989 2050,1989" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-B45309)" />
+    </g>
+    <g id="redge_7">
+      <polyline points="2208,1989 2228,1989" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-B45309)" />
+    </g>
+    <g id="redge_8">
+      <polyline points="2386,1989 2406,1989" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-B45309)" />
+    </g>
+    <g id="c_u_l">
+      <polyline points="1310,112 1354,112" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-2563EB)" />
+    </g>
+    <g id="c_l_p">
+      <polyline points="1634,112 1680,112" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-2563EB)" />
+    </g>
+    <g id="c_p_1">
+      <polyline points="1840,142 1840,152 1446,152 1446,162" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-16A34A)" />
+    </g>
+    <g id="c_p_2">
+      <polyline points="2030,142 2030,162" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-2563EB)" />
+    </g>
+    <g id="c_p1_in">
+      <polyline points="1446,228 1446,258 554,258 554,292" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-16A34A)" />
+      <rect x="917.3" y="247" width="125.4" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.2" />
+      <text x="980" y="261.8" font-size="10.4" font-weight="700" fill="#16A34A" text-anchor="middle">New Business Flow</text>
+    </g>
+    <g id="c_p2_in">
+      <polyline points="2030,228 2030,258 2886,258 2886,292" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-2563EB)" />
+      <rect x="2391.8" y="247" width="156.4" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" />
+      <text x="2470" y="261.8" font-size="10.4" font-weight="700" fill="#2563EB" text-anchor="middle">Existing Business Flow</text>
+    </g>
+    <g id="c_in1_v">
+      <polyline points="1060,404 1088,404" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-4F46E5)" marker-end="url(#arrow-4F46E5)" />
+    </g>
+    <g id="c_in2_v">
+      <polyline points="2380,404 2352,404" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-4F46E5)" marker-end="url(#arrow-4F46E5)" />
+    </g>
+    <g id="c_i1_e1">
+      <polyline points="554,546 554,592" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-16A34A)" />
+      <rect x="469.6" y="557" width="168.8" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.2" />
+      <text x="554" y="571.8" font-size="10.4" font-weight="700" fill="#16A34A" text-anchor="middle">6 Core Inputs + Products</text>
+    </g>
+    <g id="c_v_e1">
+      <polyline points="1410,546 1410,592" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-4F46E5)" />
+      <rect x="1331.8" y="557" width="156.4" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.2" />
+      <text x="1410" y="571.8" font-size="10.4" font-weight="700" fill="#4F46E5" text-anchor="middle">Validated + Categories</text>
+    </g>
+    <g id="c_v_e2">
+      <polyline points="2040,546 2040,592" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-4F46E5)" />
+      <rect x="1961.8" y="557" width="156.4" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.2" />
+      <text x="2040" y="571.8" font-size="10.4" font-weight="700" fill="#4F46E5" text-anchor="middle">Validated + Categories</text>
+    </g>
+    <g id="c_i2_e2">
+      <polyline points="2886,546 2886,592" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-2563EB)" />
+      <rect x="2792.3" y="557" width="187.4" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" />
+      <text x="2886" y="571.8" font-size="10.4" font-weight="700" fill="#2563EB" text-anchor="middle">6 Core Inputs + CSV History</text>
+    </g>
+    <g id="c_p1_geo">
+      <polyline points="868,1036 868,1094" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-16A34A)" />
+      <rect x="715.4" y="1053" width="305.2" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.2" />
+      <text x="868" y="1067.8" font-size="10.4" font-weight="700" fill="#16A34A" text-anchor="middle">Proposed Location + Categories → Map Discovery</text>
+    </g>
+    <g id="c_p2_geo">
+      <polyline points="2572,1036 2572,1094" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-2563EB)" />
+      <rect x="2394.6" y="1053" width="354.8" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" />
+      <text x="2572" y="1067.8" font-size="10.4" font-weight="700" fill="#2563EB" text-anchor="middle">Operating Location + Categories → Competitor Discovery</text>
+    </g>
+    <g id="c_ext_rail">
+      <polyline points="48,1620 18,1620 18,564 1180,564 1180,546" fill="none" stroke="#0D9488" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arrow-0D9488)" />
+      <rect x="110.8" y="553" width="218.4" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2" />
+      <text x="220" y="567.8" font-size="10.4" font-weight="700" fill="#0D9488" text-anchor="middle">External Data &amp; Benchmark Lookup</text>
+    </g>
+    <g id="c_geo_intel">
+      <polyline points="1056,1384 1056,1430" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-0D9488)" />
+      <rect x="906.5" y="1395" width="299" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2" />
+      <text x="1056" y="1409.8" font-size="10.4" font-weight="700" fill="#0D9488" text-anchor="middle">Discovered Competitors, Density &amp; Opportunity</text>
+    </g>
+    <g id="c_geo_fin">
+      <polyline points="1944,1384 1944,1430" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-0D9488)" />
+      <rect x="1813.1" y="1395" width="261.8" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2" />
+      <text x="1944" y="1409.8" font-size="10.4" font-weight="700" fill="#0D9488" text-anchor="middle">Rental Benchmarks &amp; Suitability Signals</text>
+    </g>
+    <g id="c_ext_geo">
+      <polyline points="303,1430 303,1384" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-0D9488)" />
+      <rect x="237.2" y="1395" width="131.60000000000002" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2" />
+      <text x="303" y="1409.8" font-size="10.4" font-weight="700" fill="#0D9488" text-anchor="middle">Places &amp; OSM Feeds</text>
+    </g>
+    <g id="c_e_i">
+      <polyline points="558,1620 586,1620" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-0D9488)" />
+    </g>
+    <g id="c_i_f">
+      <polyline points="1526,1620 1554,1620" fill="none" stroke="#4338CA" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-4338CA)" />
+    </g>
+    <g id="c_f_s">
+      <polyline points="2334,1620 2362,1620" fill="none" stroke="#0891B2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-0891B2)" />
+    </g>
+    <g id="c_i_r">
+      <polyline points="1056,1810 1056,1862" fill="none" stroke="#4338CA" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-4338CA)" />
+      <rect x="934.4" y="1824" width="243.20000000000002" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.2" />
+      <text x="1056" y="1838.8" font-size="10.4" font-weight="700" fill="#4338CA" text-anchor="middle">Map Density &amp; Market Risk Indicators</text>
+    </g>
+    <g id="c_f_r">
+      <polyline points="1944,1810 1944,1862" fill="none" stroke="#0891B2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-0891B2)" />
+      <rect x="1844.1" y="1824" width="199.8" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2" />
+      <text x="1944" y="1838.8" font-size="10.4" font-weight="700" fill="#0891B2" text-anchor="middle">Baseline Financial Indicators</text>
+    </g>
+    <g id="c_s_r">
+      <polyline points="2877,1810 2877,1862" fill="none" stroke="#7C3AED" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-7C3AED)" />
+      <rect x="2690.3" y="1824" width="373.40000000000003" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2" />
+      <text x="2877" y="1838.8" font-size="10.4" font-weight="700" fill="#7C3AED" text-anchor="middle">5 Scenarios (Baseline / Best / Expected / Worst / Custom)</text>
+    </g>
+    <g id="c_r_db">
+      <polyline points="478,2160 478,2212" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-start="url(#arrow-334155)" marker-end="url(#arrow-334155)" />
+      <rect x="319.2" y="2174" width="317.6" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#334155" stroke-width="1.2" />
+      <text x="478" y="2188.8" font-size="10.4" font-weight="700" fill="#334155" text-anchor="middle">Persist Actual/Geo vs. Simulation &amp; Risk Records</text>
+    </g>
+    <g id="c_r_ai">
+      <polyline points="1326,2160 1326,2212" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-DC2626)" />
+      <rect x="1170.3" y="2174" width="311.40000000000003" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.2" />
+      <text x="1326" y="2188.8" font-size="10.4" font-weight="700" fill="#DC2626" text-anchor="middle">Verified Metrics + Competitors + Risk Score (%)</text>
+    </g>
+    <g id="c_r_dec">
+      <polyline points="2089,2160 2089,2212" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-B45309)" />
+      <rect x="1970.5" y="2174" width="237" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#B45309" stroke-width="1.2" />
+      <text x="2089" y="2188.8" font-size="10.4" font-weight="700" fill="#B45309" text-anchor="middle">Risk Category &amp; Location Risk Share</text>
+    </g>
+    <g id="c_db_ai">
+      <polyline points="908,2402 936,2402" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-start="url(#arrow-334155)" marker-end="url(#arrow-334155)" />
+    </g>
+    <g id="c_ai_dec">
+      <polyline points="1716,2402 1744,2402" fill="none" stroke="#9333EA" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-9333EA)" />
+    </g>
+    <g id="c_dec_dash">
+      <polyline points="2434,2402 2462,2402" fill="none" stroke="#EA580C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-EA580C)" />
+    </g>
+  </g>
+</svg>
